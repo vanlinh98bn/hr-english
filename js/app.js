@@ -305,6 +305,7 @@ function hienTrang() {
   if (trang === "" || trang === "trang-chu") html = veTrangChu();
   else if (trang === "lo-trinh") html = veLoTrinh(p[1]);
   else if (trang === "ngu-phap" && NP_THEO_ID[p[1]]) html = veNguPhap(NP_THEO_ID[p[1]], p[2]);
+  else if (trang === "email" && EM_THEO_ID[p[1]]) html = veEmail(EM_THEO_ID[p[1]], p[2]);
   else if (trang === "bai" && BAI_THEO_ID[p[1]]) html = veBai(BAI_THEO_ID[p[1]], p[2], p[3]);
   else if (trang === "the") html = veTheTu();
   else if (trang === "phong-van" && PV_THEO_ID[p[1]]) html = veCauPhongVan(PV_THEO_ID[p[1]]);
@@ -316,8 +317,8 @@ function hienTrang() {
   else html = veTrangChu();
   $("#trang").innerHTML = html;
   // Đang học từng bước: ẩn thanh menu dưới, chỉ còn nút Tiếp cho đỡ rối.
-  document.body.classList.toggle("trong-bai", (trang === "bai" && p[2] !== "on") || trang === "ngu-phap");
-  var khu = trang === "bai" || trang === "ngu-phap" ? "lo-trinh" : trang === "phong-van-thu" ? "phong-van" : (trang || "trang-chu");
+  document.body.classList.toggle("trong-bai", (trang === "bai" && p[2] !== "on") || trang === "ngu-phap" || (trang === "email" && !!p[1]));
+  var khu = trang === "bai" || trang === "ngu-phap" || trang === "email" ? "lo-trinh" : trang === "phong-van-thu" ? "phong-van" : (trang || "trang-chu");
   $$(".thanh-duoi a").forEach(function (a) { a.classList.toggle("dang-mo", a.getAttribute("data-khu") === khu); });
   if (TRANG_HIEN_TAI !== location.hash) window.scrollTo(0, 0);
   TRANG_HIEN_TAI = location.hash;
@@ -366,6 +367,11 @@ function veTrangChu() {
     html += '<li><span class="nhan-nho xanh">Giao tiếp</span><div class="noi-dung"><b>Bài ' + gt.so + ": " + esc(gt.tenVi) + '</b><div class="phu">' + esc(gt.ten) + " · Tuần " + gt.tuan + "</div></div>" +
       '<a class="nut-gat" href="#/bai/' + gt.id + '">Học</a></li>';
   }
+  var em = emailTiepTheo();
+  if (em) {
+    html += '<li><span class="nhan-nho">Email</span><div class="noi-dung"><b>' + esc(em.tenVi) + '</b><div class="phu">Đọc và viết trả lời · khoảng 15 phút</div></div>' +
+      '<a class="nut-gat" href="#/email/' + em.id + '">Viết</a></li>';
+  }
   html += '<li><span class="nhan-nho vang">Thẻ từ</span><div class="noi-dung"><b>' + (denHan ? denHan + " thẻ cần ôn" : "Không có thẻ đến hạn") + '</b><div class="phu">Khoảng 10 phút</div></div>' +
     '<a class="nut-gat" href="#/the">Ôn</a></li>';
   if (goiY) {
@@ -390,7 +396,7 @@ function veTrangChu() {
 
 // ================= LỘ TRÌNH =================
 // Các nhánh học. Thêm nhánh mới: thêm một dòng ở đây và một hàm vẽ danh sách.
-var NHANH = [["", "Nghiệp vụ HR"], ["ngu-phap", "Ngữ pháp"], ["giao-tiep", "Giao tiếp"]];
+var NHANH = [["", "Nghiệp vụ HR"], ["ngu-phap", "Ngữ pháp"], ["giao-tiep", "Giao tiếp"], ["email", "Email"]];
 function veLoTrinh(nhanh) {
   nhanh = nhanh || "";
   var html = "<h1>Lộ trình 12 tuần</h1>" +
@@ -399,6 +405,7 @@ function veLoTrinh(nhanh) {
     }).join("") + "</nav>";
   if (nhanh === "ngu-phap") return html + veDsNguPhap();
   if (nhanh === "giao-tiep") return html + veDsGiaoTiep();
+  if (nhanh === "email") return html + veDsEmail();
   var td = tienDoBai();
   html += '<p class="ghi-chu">Học theo thứ tự. Mỗi bài có từ vựng, mẫu câu, hội thoại thực tế và bài tập. Xong bài khi bài tập đạt từ 70%.</p>';
   GIAI_DOAN.forEach(function (gd) {
@@ -1183,8 +1190,11 @@ function veTienDo() {
       '<div class="thanh"><i style="width:' + Math.round(x * 100 / ds.length) + '%"></i></div>';
   }).join("") + (function () {
     var x = BAI_GT.filter(function (b) { return (td[b.id] || {}).xong; }).length;
+    var tdE = tienDoEmail(), xE = EMAIL.filter(function (e) { return (tdE[e.id] || {}).xong; }).length;
     return '<p style="margin:10px 0 4px"><b>Giao tiếp và họp hành</b> <span class="ghi-chu nho">' + x + "/" + BAI_GT.length + " bài</span></p>" +
-      '<div class="thanh"><i style="width:' + Math.round(x * 100 / BAI_GT.length) + '%"></i></div>';
+      '<div class="thanh"><i style="width:' + Math.round(x * 100 / BAI_GT.length) + '%"></i></div>' +
+      '<p style="margin:10px 0 4px"><b>Email theo tình huống</b> <span class="ghi-chu nho">' + xE + "/" + EMAIL.length + " tình huống</span></p>" +
+      '<div class="thanh"><i style="width:' + Math.round(xE * 100 / EMAIL.length) + '%"></i></div>';
   })() + "</section>";
 
   var luaGiong = GIONG.length ? '<label class="nhan" for="cd-giong">Giọng đọc</label><select id="cd-giong"><option value="">Tự chọn</option>' +

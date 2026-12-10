@@ -5,6 +5,7 @@ Web app tự học tiếng Anh chuyên ngành Hành chính – Nhân sự và lu
 - **Lộ trình 12 tuần, 26 bài**: nền tảng → nghiệp vụ HR (tuyển dụng, C&B, BHXH, thuế TNCN, hợp đồng, quan hệ lao động, hành chính, báo cáo) → phỏng vấn.
 - Mỗi bài: từ vựng có phát âm, mẫu câu luyện nói (máy nhận giọng và tô màu từ đúng/sai), hội thoại thực tế, lưu ý, bài viết có bài mẫu, bài tập tự sinh.
 - **Giao tiếp hằng ngày và họp hành (10 bài C1–C10)**: chào hỏi, điện thoại, nhờ việc, hỏi lại khi không hiểu, xin lỗi và báo tin xấu, báo cáo trong họp, nêu ý kiến, họp online, chủ trì họp và biên bản, làm việc với sếp nước ngoài.
+- **Email theo tình huống (30 tình huống E1–E30)**: tuyển dụng, lương – phúc lợi – BHXH – thuế, hành chính – nội bộ. Đọc email đến (nghe được, có bản dịch) → câu hỏi đọc hiểu → cụm từ hay dùng → tự viết trả lời, máy kiểm tra đủ ý chính → so với thư mẫu.
 - **Thẻ từ** lặp lại ngắt quãng (1, 3, 7, 14, 30, 60 ngày).
 - **Phỏng vấn**: 32 câu hỏi có câu trả lời mẫu, trả lời bằng giọng nói, chấm theo ý chính, ghi âm nghe lại; phỏng vấn thử 9 câu.
 - **Mẫu văn bản**: 12 mẫu email/thư HR, điền ô là có bản tiếng Anh hoàn chỉnh.

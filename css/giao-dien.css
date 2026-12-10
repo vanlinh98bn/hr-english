@@ -244,3 +244,15 @@ body.trong-bai { padding-bottom: 96px; }
 @media print {
   .dau-trang, .thanh-duoi, .hang-nut, .tab-bai { display: none !important; }
 }
+
+/* Email theo tình huống */
+.thu-den { border: 1px solid var(--vien); border-left: 4px solid var(--ngoc); border-radius: 12px; background: #fff; overflow: hidden; }
+.thu-dau { padding: 10px 14px; background: var(--ngoc-nhat); font-size: .9rem; line-height: 1.5; }
+.thu-than { padding: 12px 14px; white-space: pre-wrap; line-height: 1.6; }
+.tra-loi-mau.thu-than { padding: 12px 14px; }
+.ds-y { list-style: none; padding: 0; margin: 8px 0; }
+.ds-y li { padding: 3px 0; }
+.ds-y li.co { color: var(--xanh-la); }
+.ds-y li.thieu { color: var(--do); }
+details.the > summary { cursor: pointer; font-weight: 600; }
+details.the[open] > summary { margin-bottom: 10px; }
