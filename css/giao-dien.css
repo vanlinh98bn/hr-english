@@ -168,6 +168,49 @@ summary { cursor: pointer; font-weight: 600; color: var(--than); }
 .hai-cot { display: grid; gap: 16px; }
 @media (min-width: 820px) { .hai-cot { grid-template-columns: 1fr 1fr; } }
 
+/* ---------- Bài học từng bước (ưu tiên điện thoại) ---------- */
+body.trong-bai .thanh-duoi { display: none; }
+body.trong-bai .dau-trang { display: none; }
+body.trong-bai { padding-bottom: 96px; }
+.dau-buoc { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.dong-bai-x { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 1px solid var(--vien); text-decoration: none; color: var(--chu-phu); font-size: 1.1rem; }
+.phan-bai { display: flex; gap: 6px; overflow-x: auto; margin: 0 -16px 12px; padding: 0 16px 2px; scrollbar-width: none; }
+.phan-bai::-webkit-scrollbar { display: none; }
+.phan-bai a { flex: none; text-decoration: none; font-size: .8rem; padding: 4px 11px; border-radius: 999px; background: #fff; border: 1px solid var(--vien); color: var(--chu-phu); }
+.phan-bai a.dang-mo { background: var(--than); border-color: var(--than); color: #fff; font-weight: 700; }
+.phan-bai a.da-qua { background: var(--xanh-la-nhat); border-color: #b7dfc7; color: var(--xanh-la); }
+.buoc-the { padding: 22px 18px; }
+.buoc-the.giua { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; min-height: 52vh; justify-content: center; }
+.tu-lon { font-size: 2rem; font-weight: 800; color: var(--than); line-height: 1.2; }
+.cau-lon { font-size: 1.35rem; font-weight: 600; color: var(--than); line-height: 1.4; }
+.cau-lon b { color: var(--ngoc); }
+.nghia-lon { font-size: 1.2rem; color: var(--chu); }
+.vi-du-lon { color: var(--chu-phu); font-style: italic; display: flex; align-items: center; gap: 8px; text-align: left; }
+.nut-loa { width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--ngoc); color: #fff; font-size: 1.6rem; box-shadow: 0 4px 14px rgba(19,153,143,.35); }
+.nut-loa:active { transform: scale(.95); }
+.nut-to { padding: 12px 22px; font-size: 1rem; }
+.buoc-the .ket-qua-noi { width: 100%; text-align: left; }
+.ds-buoc { padding-left: 22px; margin: 8px 0 14px; }
+.ds-buoc li { padding: 3px 0; }
+.thanh-buoc {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; gap: 10px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(244,246,249,.96); border-top: 1px solid var(--vien);
+}
+.thanh-buoc .nut-lui { flex: none; width: 56px; font-size: 1.2rem; padding: 0; }
+.thanh-buoc .nut-tiep { flex: 1; padding: 15px; font-size: 1.1rem; border-radius: 14px; }
+@media (min-width: 820px) { .thanh-buoc { left: 50%; transform: translateX(-50%); max-width: 860px; border-radius: 16px 16px 0 0; } }
+/* Hội thoại kiểu tin nhắn */
+.chat { display: flex; flex-direction: column; gap: 10px; }
+.bong { position: relative; max-width: 88%; background: #fff; border: 1px solid var(--vien); border-radius: 16px 16px 16px 4px; padding: 10px 46px 10px 14px; align-self: flex-start; animation: hien .25s ease; }
+.bong.cua-minh { align-self: flex-end; background: var(--ngoc-nhat); border-color: #bfe6e1; border-radius: 16px 16px 4px 16px; }
+.bong .ai { font-size: .75rem; font-weight: 700; color: var(--ngoc); }
+.bong.cua-minh .ai { color: #8a5a00; }
+.bong .cau-en { font-size: 1.05rem; font-weight: 500; }
+.bong .cau-vi { color: var(--chu-phu); font-size: .88rem; margin-top: 2px; }
+.bong .nho-loa { position: absolute; right: 6px; top: 8px; width: 32px; height: 32px; font-size: .85rem; }
+.chat.an-vi .cau-vi { display: none; }
+@keyframes hien { from { opacity: 0; transform: translateY(6px); } }
+
 /* ---------- Thông báo nhỏ ---------- */
 .bao-tin {
   position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 50; max-width: 92vw;
