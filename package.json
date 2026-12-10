@@ -1,0 +1,9 @@
+{
+  "name": "hr-english",
+  "private": true,
+  "description": "Chỉ dùng cho hàm đồng bộ tiến độ trên Netlify (netlify/functions). Trang web là HTML tĩnh, không cần build.",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@netlify/blobs": "^10.7.13"
+  }
+}

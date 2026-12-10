@@ -1,0 +1,8 @@
+# Trang web là HTML tĩnh: đưa nguyên thư mục gốc lên, không có bước build.
+# Riêng netlify/functions chứa hàm đồng bộ tiến độ (/api/dong-bo), Netlify tự đóng gói.
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

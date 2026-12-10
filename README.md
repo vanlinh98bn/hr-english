@@ -1,0 +1,15 @@
+# HR English
+
+Web app tự học tiếng Anh chuyên ngành Hành chính – Nhân sự và luyện phỏng vấn (cho người Việt, trình độ sơ – trung cấp).
+
+- **Lộ trình 12 tuần, 26 bài**: nền tảng → nghiệp vụ HR (tuyển dụng, C&B, BHXH, thuế TNCN, hợp đồng, quan hệ lao động, hành chính, báo cáo) → phỏng vấn.
+- Mỗi bài: từ vựng có phát âm, mẫu câu luyện nói (máy nhận giọng và tô màu từ đúng/sai), hội thoại thực tế, lưu ý, bài viết có bài mẫu, bài tập tự sinh.
+- **Thẻ từ** lặp lại ngắt quãng (1, 3, 7, 14, 30, 60 ngày).
+- **Phỏng vấn**: 32 câu hỏi có câu trả lời mẫu, trả lời bằng giọng nói, chấm theo ý chính, ghi âm nghe lại; phỏng vấn thử 9 câu.
+- **Mẫu văn bản**: 12 mẫu email/thư HR, điền ô là có bản tiếng Anh hoàn chỉnh.
+- Đồng bộ tiến độ giữa máy tính và điện thoại bằng mã đồng bộ (Netlify Functions + Blobs).
+
+Chạy thử trên máy: `npx netlify dev` (có đồng bộ) hoặc mở bằng bất kỳ máy chủ tĩnh nào (`npx serve .`).
+Nhận dạng giọng nói chạy trên Chrome/Edge (máy tính, Android) và Safari (iPhone), cần https hoặc localhost.
+
+Nội dung bài: `js/du-lieu/`. Mã: `js/app.js`, đồng bộ: `js/dong-bo.js`, `netlify/functions/dong-bo.mjs`.
