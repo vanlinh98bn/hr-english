@@ -289,7 +289,8 @@ function hienTrang() {
   var trang = p[0] || "";
   var html;
   if (trang === "" || trang === "trang-chu") html = veTrangChu();
-  else if (trang === "lo-trinh") html = veLoTrinh();
+  else if (trang === "lo-trinh") html = veLoTrinh(p[1]);
+  else if (trang === "ngu-phap" && NP_THEO_ID[p[1]]) html = veNguPhap(NP_THEO_ID[p[1]], p[2]);
   else if (trang === "bai" && BAI_THEO_ID[p[1]]) html = veBai(BAI_THEO_ID[p[1]], p[2], p[3]);
   else if (trang === "the") html = veTheTu();
   else if (trang === "phong-van" && PV_THEO_ID[p[1]]) html = veCauPhongVan(PV_THEO_ID[p[1]]);
@@ -301,8 +302,8 @@ function hienTrang() {
   else html = veTrangChu();
   $("#trang").innerHTML = html;
   // Đang học từng bước: ẩn thanh menu dưới, chỉ còn nút Tiếp cho đỡ rối.
-  document.body.classList.toggle("trong-bai", trang === "bai" && p[2] !== "on");
-  var khu = trang === "bai" ? "lo-trinh" : trang === "phong-van-thu" ? "phong-van" : (trang || "trang-chu");
+  document.body.classList.toggle("trong-bai", (trang === "bai" && p[2] !== "on") || trang === "ngu-phap");
+  var khu = trang === "bai" || trang === "ngu-phap" ? "lo-trinh" : trang === "phong-van-thu" ? "phong-van" : (trang || "trang-chu");
   $$(".thanh-duoi a").forEach(function (a) { a.classList.toggle("dang-mo", a.getAttribute("data-khu") === khu); });
   if (TRANG_HIEN_TAI !== location.hash) window.scrollTo(0, 0);
   TRANG_HIEN_TAI = location.hash;
@@ -341,6 +342,11 @@ function veTrangChu() {
   } else {
     html += '<li><span class="nhan-nho xanh">Xong</span><div class="noi-dung"><b>Bạn đã học hết 26 bài!</b><div class="phu">Tập trung ôn thẻ từ và phỏng vấn thử.</div></div></li>';
   }
+  var np = nguPhapTiepTheo();
+  if (np) {
+    html += '<li><span class="nhan-nho xanh">Ngữ pháp</span><div class="noi-dung"><b>' + esc(np.tenVi) + '</b><div class="phu">' + esc(np.ten) + " · khoảng 15 phút</div></div>" +
+      '<a class="nut-gat" href="#/ngu-phap/' + np.id + '">Học</a></li>';
+  }
   html += '<li><span class="nhan-nho vang">Thẻ từ</span><div class="noi-dung"><b>' + (denHan ? denHan + " thẻ cần ôn" : "Không có thẻ đến hạn") + '</b><div class="phu">Khoảng 10 phút</div></div>' +
     '<a class="nut-gat" href="#/the">Ôn</a></li>';
   if (goiY) {
@@ -364,10 +370,17 @@ function veTrangChu() {
 }
 
 // ================= LỘ TRÌNH =================
-function veLoTrinh() {
-  var td = tienDoBai();
+// Các nhánh học. Thêm nhánh mới: thêm một dòng ở đây và một hàm vẽ danh sách.
+var NHANH = [["", "Nghiệp vụ HR"], ["ngu-phap", "Ngữ pháp"]];
+function veLoTrinh(nhanh) {
+  nhanh = nhanh || "";
   var html = "<h1>Lộ trình 12 tuần</h1>" +
-    '<p class="ghi-chu">Học theo thứ tự. Mỗi bài có từ vựng, mẫu câu, hội thoại thực tế và bài tập. Xong bài khi bài tập đạt từ 70%.</p>';
+    '<nav class="tab-bai">' + NHANH.map(function (n) {
+      return '<a href="#/lo-trinh' + (n[0] ? "/" + n[0] : "") + '"' + (n[0] === nhanh ? ' class="dang-mo"' : "") + ">" + n[1] + "</a>";
+    }).join("") + "</nav>";
+  if (nhanh === "ngu-phap") return html + veDsNguPhap();
+  var td = tienDoBai();
+  html += '<p class="ghi-chu">Học theo thứ tự. Mỗi bài có từ vựng, mẫu câu, hội thoại thực tế và bài tập. Xong bài khi bài tập đạt từ 70%.</p>';
   GIAI_DOAN.forEach(function (gd) {
     var ds = BAI.filter(function (b) { return b.giaiDoan === gd.so; });
     var xong = ds.filter(function (b) { return td[b.id] && td[b.id].xong; }).length;
@@ -385,6 +398,19 @@ function veLoTrinh() {
     html += "</section>";
   });
   return html;
+}
+function veDsNguPhap() {
+  var td = tienDoNguPhap();
+  var xong = NGU_PHAP.filter(function (g) { return (td[g.id] || {}).xong; }).length;
+  return '<section class="the"><h2>Ngữ pháp công sở</h2><p class="ghi-chu">12 bài ngắn (~15 phút), mỗi bài gắn với một việc HR. Học xen kẽ với bài nghiệp vụ, theo tuần gợi ý.</p>' +
+    '<div class="thanh" style="margin-bottom:12px"><i style="width:' + Math.round(xong * 100 / NGU_PHAP.length) + '%"></i></div>' +
+    NGU_PHAP.slice().sort(function (a, b) { return a.tuan - b.tuan || a.so - b.so; }).map(function (g) {
+      var t = td[g.id] || {};
+      var lop = t.xong ? "xong" : t.buoc ? "dang-hoc" : "";
+      return '<a class="dong-bai ' + lop + '" href="#/ngu-phap/' + g.id + '"><span class="so-bai">' + (t.xong ? "✓" : "G" + g.so) + "</span>" +
+        '<span style="flex:1;min-width:0"><span class="ten">' + esc(g.tenVi) + '</span><br><span class="phu">' + esc(g.ten) + " · Tuần " + g.tuan +
+        (t.diem != null ? " · Bài tập " + t.diem + "%" : "") + "</span></span></a>";
+    }).join("") + "</section>";
 }
 
 // ================= BÀI HỌC =================
@@ -903,6 +929,160 @@ function veKetQuaPhongVanThu() {
     dong.join("");
 }
 
+// ================= NHÁNH NGỮ PHÁP CÔNG SỞ =================
+// #/ngu-phap/<mã>/<số bước>. Tiến độ: hre-ngu-phap { ng01: { buoc, diem, xong } }
+var NP_THEO_ID = {};
+NGU_PHAP.forEach(function (g, i) { g.so = i + 1; NP_THEO_ID[g.id] = g; });
+function tienDoNguPhap() { return docKho("hre-ngu-phap", {}); }
+function nguPhapTiepTheo() {
+  var td = tienDoNguPhap();
+  return NGU_PHAP.slice().sort(function (a, b) { return a.tuan - b.tuan || a.so - b.so; })
+    .find(function (g) { return !(td[g.id] || {}).xong; }) || null;
+}
+function cacBuocNguPhap(g) {
+  var ds = [{ phan: "mo" }, { phan: "cong-thuc" }];
+  g.viDu.forEach(function (v, i) { ds.push({ phan: "vi-du", i: i }); });
+  ds.push({ phan: "loi-sai" });
+  ds.push({ phan: "bai-tap" });
+  g.noi.forEach(function (n, i) { ds.push({ phan: "noi", i: i }); });
+  return ds;
+}
+var TEN_PHAN_NP = { mo: "Bắt đầu", "cong-thuc": "Cách dùng", "vi-du": "Ví dụ", "loi-sai": "Lỗi hay gặp", "bai-tap": "Bài tập", noi: "Luyện nói" };
+
+function veNguPhap(g, p2) {
+  var td = tienDoNguPhap();
+  var buoc = cacBuocNguPhap(g);
+  var n = /^\d+$/.test(p2 || "") ? +p2 : ((td[g.id] || {}).buoc || 0);
+  if (n >= buoc.length) n = buoc.length - 1;
+  td[g.id] = td[g.id] || {};
+  if (td[g.id].buoc !== n) { td[g.id].buoc = n; ghiKho("hre-ngu-phap", td); }
+  var s = buoc[n];
+  var phanDs = [];
+  buoc.forEach(function (x, k) { if (x.phan !== "mo" && !phanDs.some(function (p) { return p.phan === x.phan; })) phanDs.push({ phan: x.phan, dau: k }); });
+  var soCuaPhan = buoc.filter(function (x) { return x.phan === s.phan; }).length;
+  var html = '<div class="dau-buoc"><a href="#/lo-trinh/ngu-phap" class="dong-bai-x" aria-label="Thoát bài">✕</a>' +
+    '<div style="flex:1;min-width:0"><div class="ghi-chu nho">Ngữ pháp ' + g.so + " · " + TEN_PHAN_NP[s.phan] + (s.i != null ? " " + (s.i + 1) + "/" + soCuaPhan : "") + "</div>" +
+    '<div class="thanh"><i style="width:' + Math.round(n * 100 / (buoc.length - 1)) + '%"></i></div></div></div>' +
+    '<nav class="phan-bai">' + phanDs.map(function (p) {
+      var lop = p.phan === s.phan ? "dang-mo" : p.dau < n ? "da-qua" : "";
+      return '<a href="#/ngu-phap/' + g.id + "/" + p.dau + '" class="' + lop + '">' + (lop === "da-qua" ? "✓ " : "") + TEN_PHAN_NP[p.phan] + "</a>";
+    }).join("") + "</nav>";
+  var nutTiep = n < buoc.length - 1 ? "Tiếp →" : "Hoàn thành ✓";
+  var anThanh = false;
+
+  if (s.phan === "mo") {
+    html += '<section class="the buoc-the"><p class="nhan-nho vang">Ngữ pháp công sở · nên học cùng tuần ' + g.tuan + "</p>" +
+      '<h1 style="margin-top:8px">' + esc(g.tenVi) + '</h1><p class="ghi-chu">' + esc(g.ten) + "</p>" +
+      "<p><b>Dùng khi:</b> " + esc(g.dungKhi) + "</p>" +
+      '<p class="ghi-chu nho">Khoảng 15 phút: cách dùng → ' + g.viDu.length + " ví dụ → lỗi hay gặp → " + g.baiTap.length + " câu bài tập → luyện nói.</p></section>";
+    nutTiep = "Bắt đầu →";
+  } else if (s.phan === "cong-thuc") {
+    html += '<section class="the buoc-the"><h2>Cách dùng</h2><p>' + esc(g.dungKhi) + '</p><ul class="cong-thuc">' +
+      g.congThuc.map(function (c) {
+        var phan = c.split(/:\s(?=[A-Z])/);   // phần ví dụ sau dấu ":" in đậm
+        return "<li>" + esc(phan[0]) + (phan[1] ? ': <b class="vd-ct">' + esc(phan.slice(1).join(": ")) + "</b>" : "") + "</li>";
+      }).join("") + "</ul></section>";
+  } else if (s.phan === "vi-du") {
+    var v = g.viDu[s.i];
+    html += '<section class="the buoc-the giua"><p class="ghi-chu nho">Nghe, đọc theo, chú ý phần ngữ pháp của bài</p>' +
+      '<div class="cau-lon">' + esc(v[0]) + "</div>" +
+      '<button type="button" class="nut-loa" data-doc="' + esc(v[0]) + '" aria-label="Nghe">🔊</button>' +
+      '<div class="nghia-lon" style="font-size:1rem">' + esc(v[1]) + "</div>" +
+      '<button type="button" class="nut-gat nut-mic nut-to" data-noi-mau="' + esc(v[0]) + '" data-kq="kq-buoc">🎤 Đọc theo</button>' +
+      '<div class="ket-qua-noi an" id="kq-buoc"></div></section>';
+    SAU_KHI_VE = function () { docTo(v[0]); };
+  } else if (s.phan === "loi-sai") {
+    html += '<section class="the buoc-the"><h2>Lỗi người Việt hay mắc</h2>' + g.loiSai.map(function (l) {
+      return '<div class="loi-sai"><div class="sai-cau">✗ ' + esc(l[0]) + '</div><div class="dung-cau">✓ ' + esc(l[1]) + " " +
+        '<button type="button" class="nut-tron nho-loa-inline" data-doc="' + esc(l[1]) + '" aria-label="Nghe">🔊</button></div><div class="ghi-chu nho">' + esc(l[2]) + "</div></div>";
+    }).join("") + "</section>";
+  } else if (s.phan === "bai-tap") {
+    html += '<div id="bai-tap-np"></div>';
+    anThanh = true;
+    SAU_KHI_VE = function () { batDauBaiTapNP(g, n); };
+  } else if (s.phan === "noi") {
+    var de = g.noi[s.i];
+    html += '<section class="the buoc-the"><p class="nhan-nho do">Luyện nói ' + (s.i + 1) + "/" + g.noi.length + '</p><h2 style="margin-top:8px">' + esc(de[0]) + "</h2>" +
+      '<p class="ghi-chu nho">Tự nói trước (dùng ngữ pháp của bài), rồi mới xem câu mẫu.</p>' +
+      '<div class="hang-nut"><button type="button" class="nut-chinh nut-mic nut-to" id="np-mic">🎤 Bắt đầu nói</button></div>' +
+      '<textarea id="np-tra-loi" placeholder="Bấm 🎤 và nói, hoặc gõ bằng tiếng Anh..."></textarea>' +
+      '<div id="np-kq"></div>' +
+      '<details><summary>Xem câu mẫu</summary><div class="tra-loi-mau" style="margin-top:8px"><div class="hang-nut" style="margin-top:0">' + nutDoc(de[1], "Nghe câu mẫu") +
+      '<button type="button" class="nut-gat" data-doc-cham="' + esc(de[1]) + '">🐢 Nghe chậm</button></div>' + esc(de[1]) + "</div></details></section>";
+    if (n === buoc.length - 1) nutTiep = "Hoàn thành ✓";
+  }
+  if (!anThanh) {
+    var sau = n < buoc.length - 1 ? "#/ngu-phap/" + g.id + "/" + (n + 1) : "#/lo-trinh/ngu-phap";
+    html += '<div class="thanh-buoc">' +
+      (n > 0 ? '<a class="nut-gat nut-lui" href="#/ngu-phap/' + g.id + "/" + (n - 1) + '" aria-label="Bước trước">←</a>' : '<a class="nut-gat nut-lui" href="#/lo-trinh/ngu-phap" aria-label="Thoát">✕</a>') +
+      '<a class="nut-chinh nut-tiep" href="' + sau + '">' + nutTiep + "</a></div>";
+  }
+  return html;
+}
+
+// ---------- Bài tập ngữ pháp: chọn từ, sắp xếp câu, chọn câu đúng ----------
+var NPT = null;   // { g, n, ds, vt, dung, sai, ghep: [chỉ số từ đã chọn] }
+function batDauBaiTapNP(g, n) {
+  NPT = { g: g, n: n, ds: tron(g.baiTap), vt: 0, dung: 0, sai: [] };
+  veCauNP();
+}
+function tuSap(cau) { return cau.split(" "); }
+function veCauNP() {
+  var o = $("#bai-tap-np");
+  if (!o || !NPT) return;
+  if (NPT.vt >= NPT.ds.length) { veKetQuaNP(); return; }
+  var c = NPT.ds[NPT.vt];
+  var dau = '<section class="the"><p class="ghi-chu nho">Câu ' + (NPT.vt + 1) + "/" + NPT.ds.length + " · Đúng " + NPT.dung + "</p>" +
+    '<div class="thanh" style="margin-bottom:12px"><i style="width:' + Math.round(NPT.vt * 100 / NPT.ds.length) + '%"></i></div>';
+  if (c.loai === "chon" || c.loai === "dung") {
+    o.innerHTML = dau + '<p class="ghi-chu">' + (c.loai === "chon" ? "Chọn từ đúng điền vào chỗ trống" : "Câu nào đúng?") + "</p>" +
+      (c.loai === "chon" ? '<div class="cau-hoi-lon">' + esc(c.de) + "</div>" : "") +
+      '<div class="lua-chon">' + c.pa.map(function (p, i) { return '<button type="button" data-np-chon="' + i + '">' + esc(p) + "</button>"; }).join("") + "</div>" +
+      '<div id="np-phan-hoi"></div></section>';
+  } else {
+    if (!c.thuTu) {
+      var tu = tuSap(c.cau), tt;
+      do { tt = tron(tu.map(function (x, i) { return i; })); } while (tu.length > 1 && tt.every(function (x, i) { return x === i; }));
+      c.thuTu = tt;
+    }
+    NPT.ghep = [];
+    o.innerHTML = dau + '<p class="ghi-chu">Bấm các từ theo đúng thứ tự để tạo câu: <i>' + esc(c.vi) + "</i></p>" +
+      '<div class="o-ghep" id="o-ghep"><span class="ghi-chu nho">Câu của bạn sẽ hiện ở đây</span></div>' +
+      '<div class="cac-tu" id="cac-tu">' + c.thuTu.map(function (i) { return '<button type="button" class="chip" data-np-tu="' + i + '">' + esc(tuSap(c.cau)[i]) + "</button>"; }).join("") + "</div>" +
+      '<div class="hang-nut"><button type="button" class="nut-chinh" id="np-kiem-tra" disabled>Kiểm tra</button></div>' +
+      '<div id="np-phan-hoi"></div></section>';
+  }
+}
+function veOGhep() {
+  var c = NPT.ds[NPT.vt], tu = tuSap(c.cau);
+  $("#o-ghep").innerHTML = NPT.ghep.length ? NPT.ghep.map(function (i, k) { return '<button type="button" class="chip da-chon" data-np-bo="' + k + '">' + esc(tu[i]) + "</button>"; }).join("") : '<span class="ghi-chu nho">Câu của bạn sẽ hiện ở đây</span>';
+  $$("#cac-tu [data-np-tu]").forEach(function (b) { b.classList.toggle("an", NPT.ghep.indexOf(+b.getAttribute("data-np-tu")) >= 0); });
+  $("#np-kiem-tra").disabled = NPT.ghep.length !== tu.length;
+}
+function phanHoiNP(dung, noiDung, doc) {
+  if (dung) NPT.dung++; else NPT.sai.push(NPT.ds[NPT.vt]);
+  $("#np-phan-hoi").innerHTML = '<div class="phan-hoi ' + (dung ? "dung" : "sai") + '">' + (dung ? "✓ Chính xác!" : "✗ Chưa đúng.") +
+    '<div style="margin-top:6px">' + noiDung + '</div></div><div class="hang-nut"><button type="button" class="nut-chinh" id="np-tiep">' +
+    (NPT.vt + 1 < NPT.ds.length ? "Câu tiếp →" : "Xem kết quả") + "</button></div>";
+  if (doc) docTo(doc);
+  var nut = $("#np-tiep"); if (nut) nut.focus();
+}
+function veKetQuaNP() {
+  var g = NPT.g;
+  var diem = Math.round(NPT.dung * 100 / NPT.ds.length);
+  var td = tienDoNguPhap();
+  var t = td[g.id] || {};
+  t.diem = Math.max(t.diem || 0, diem);
+  if (diem >= 70) t.xong = true;
+  td[g.id] = t;
+  ghiKho("hre-ngu-phap", td);
+  danhDauHoc();
+  $("#bai-tap-np").innerHTML = '<section class="the" style="text-align:center"><div class="diem-lon">' + diem + "%</div>" +
+    "<p>" + (diem >= 70 ? "Đạt! Còn phần luyện nói nữa là xong bài." : "Chưa đạt 70%. Xem lại cách dùng và lỗi hay gặp rồi làm lại.") + "</p>" +
+    '<div class="hang-nut" style="justify-content:center"><button type="button" class="nut-gat" id="np-lam-lai">Làm lại</button>' +
+    '<a class="nut-chinh" href="#/ngu-phap/' + g.id + "/" + (NPT.n + 1) + '">Sang luyện nói →</a></div></section>';
+}
+
 // ================= MẪU VĂN BẢN =================
 function veDanhSachMau() {
   var nhom = [];
@@ -1041,6 +1221,45 @@ document.addEventListener("click", function (e) {
   }
 
   if (e.target.id === "nghe-ca-doan") { ngheCaDoan(); return; }
+
+  // Ngữ pháp: bài tập
+  if ((el = e.target.closest("[data-np-chon]")) && NPT) {
+    var cnp = NPT.ds[NPT.vt], chonNp = +el.getAttribute("data-np-chon");
+    $$(".lua-chon button").forEach(function (nut, k) { nut.disabled = true; if (k === cnp.dung) nut.classList.add("dung"); else if (k === chonNp) nut.classList.add("sai"); });
+    var cauDung = cnp.loai === "chon" ? cnp.de.replace("___", cnp.pa[cnp.dung]) : cnp.pa[cnp.dung];
+    phanHoiNP(chonNp === cnp.dung, "<b>" + esc(cauDung) + "</b><br>" + esc(cnp.giai), cauDung);
+    return;
+  }
+  if ((el = e.target.closest("[data-np-tu]")) && NPT) { NPT.ghep.push(+el.getAttribute("data-np-tu")); veOGhep(); return; }
+  if ((el = e.target.closest("[data-np-bo]")) && NPT && !$("#np-tiep")) { NPT.ghep.splice(+el.getAttribute("data-np-bo"), 1); veOGhep(); return; }
+  if (e.target.id === "np-kiem-tra" && NPT) {
+    var cs = NPT.ds[NPT.vt], tuCs = tuSap(cs.cau);
+    var ghep = NPT.ghep.map(function (i) { return tuCs[i]; }).join(" ");
+    var dungCs = chuanHoa(ghep) === chuanHoa(cs.cau);
+    e.target.disabled = true;
+    $$("#cac-tu .chip, #o-ghep .chip").forEach(function (b) { b.disabled = true; });
+    phanHoiNP(dungCs, (dungCs ? "" : "Câu đúng: ") + "<b>" + esc(cs.cau) + ".</b><br>" + esc(cs.vi), cs.cau);
+    return;
+  }
+  if (e.target.id === "np-tiep" && NPT) { NPT.vt++; veCauNP(); window.scrollTo(0, 0); return; }
+  if (e.target.id === "np-lam-lai" && NPT) { batDauBaiTapNP(NPT.g, NPT.n); return; }
+  if (e.target.id === "np-mic") {
+    var nutMic = e.target, oNp = $("#np-tra-loi");
+    if (NGHE && NGHE.dang) { dungNghe(); return; }
+    var truocNp = oNp.value.trim();
+    var okNp = batDauNghe(function (chu) { oNp.value = (truocNp ? truocNp + " " : "") + chu; }, function () {
+      nutMic.classList.remove("dang-nghe"); nutMic.textContent = "🎤 Nói tiếp";
+      var gNp = NP_THEO_ID[duongDan()[1]];
+      var bNp = cacBuocNguPhap(gNp)[duongDan()[2] ? +duongDan()[2] : (tienDoNguPhap()[gNp.id] || {}).buoc || 0];
+      if (oNp.value.trim() && bNp && bNp.phan === "noi") {
+        var ss = soSanhCau(gNp.noi[bNp.i][1], oNp.value);
+        $("#np-kq").innerHTML = '<div class="ket-qua-noi">Giống câu mẫu khoảng <b>' + ss.diem + "%</b> số từ. Bạn không cần nói y hệt: mở câu mẫu để so cách dùng ngữ pháp.</div>";
+        danhDauHoc();
+      }
+    }, true);
+    if (okNp) { nutMic.classList.add("dang-nghe"); nutMic.textContent = "⏹ Dừng"; }
+    return;
+  }
   if ((el = e.target.closest("#nut-tiep-buoc"))) { buocTiep(el.getAttribute("data-bai"), +el.getAttribute("data-n")); return; }
   if (e.target.id === "nghe-lai-ht") {
     HT.hien = 1; hienTrang();

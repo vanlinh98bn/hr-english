@@ -211,6 +211,21 @@ body.trong-bai { padding-bottom: 96px; }
 .chat.an-vi .cau-vi { display: none; }
 @keyframes hien { from { opacity: 0; transform: translateY(6px); } }
 
+/* ---------- Ngữ pháp ---------- */
+.cong-thuc { padding-left: 20px; margin: 0; }
+.cong-thuc li { margin-bottom: 10px; }
+.vd-ct { color: var(--ngoc); font-weight: 600; }
+.loi-sai { border-top: 1px dashed var(--vien); padding: 10px 0; }
+.loi-sai:first-of-type { border-top: 0; }
+.sai-cau { color: var(--do); text-decoration: line-through; }
+.dung-cau { color: var(--xanh-la); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.nho-loa-inline { width: 28px; height: 28px; font-size: .75rem; }
+.o-ghep { min-height: 56px; border: 2px dashed var(--vien); border-radius: 12px; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
+.cac-tu { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--vien); background: #fff; border-radius: 10px; padding: 9px 13px; font-size: 1rem; color: var(--chu); box-shadow: 0 1px 0 var(--vien); }
+.chip.da-chon { background: var(--ngoc-nhat); border-color: #bfe6e1; }
+.chip:disabled { opacity: .75; cursor: default; }
+
 /* ---------- Thông báo nhỏ ---------- */
 .bao-tin {
   position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 50; max-width: 92vw;
