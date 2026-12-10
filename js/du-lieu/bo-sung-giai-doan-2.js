@@ -13,7 +13,7 @@ b07: {
     ["experienced", "có kinh nghiệm", "We need an experienced accountant."],
     ["salary range", "khoảng lương", "The salary range is 10 to 12 million."],
     ["negotiable", "thương lượng", "Salary is negotiable."],
-    ["urgent hiring", "tuyển gấp", "This is urgent hiring for the new line."],
+    ["urgent hiring", "tuyển gấp", "This is an urgent hire for the new line."],
     ["job posting", "tin tuyển dụng", "I'll publish the job posting today."],
     ["sign off on", "ký duyệt", "The GD must sign off on new positions."]
   ],
@@ -28,7 +28,7 @@ b07: {
   ],
   hoiThoai: [
     { boiCanh: "Quản lý muốn tuyển người ngoài kế hoạch định biên.", loi: [
-      ["Mr. Lee", "Linh, I want to hire one more QC staff immediately.", "Linh, tôi muốn tuyển thêm một QC ngay."],
+      ["Mr. Lee", "Linh, I want to hire one more QC inspector immediately.", "Linh, tôi muốn tuyển thêm một QC ngay."],
       ["Linh", "I understand. However, this position isn't in the approved headcount plan for this year.", "Tôi hiểu. Tuy nhiên vị trí này không có trong kế hoạch định biên năm nay."],
       ["Mr. Lee", "So what do I need to do?", "Vậy tôi cần làm gì?"],
       ["Linh", "Please fill in the manpower request and explain why the position is needed. Then the GD needs to sign off on it.", "Anh điền phiếu đề nghị tuyển dụng, giải thích lý do cần. Sau đó Tổng giám đốc ký duyệt."],
@@ -80,9 +80,9 @@ b08: {
       ["Linh", "About 60 percent. My target is 75 percent next month.", "Khoảng 60%. Mục tiêu tháng sau của tôi là 75%."]
     ] },
     { boiCanh: "Bạn gọi cho trường nghề để hợp tác tuyển dụng.", loi: [
-      ["Linh", "Hello, this is Linh from ABC Vietnam. I'd like to speak to the person in charge of student jobs.", "Xin chào, tôi là Linh ở ABC Việt Nam. Cho tôi gặp người phụ trách việc làm cho học sinh."],
+      ["Linh", "Hello, this is Linh from ABC Vietnam. I'd like to speak to the person in charge of student job placements.", "Xin chào, tôi là Linh ở ABC Việt Nam. Cho tôi gặp người phụ trách việc làm cho học sinh."],
       ["School", "Speaking. How can I help you?", "Tôi đây. Tôi giúp gì được?"],
-      ["Linh", "We are looking for 20 maintenance technicians. Do you have graduates this summer?", "Chúng tôi cần 20 kỹ thuật viên bảo trì. Hè này trường có học sinh tốt nghiệp không?"],
+      ["Linh", "We are looking for 20 maintenance technicians. Will you have any graduates this summer?", "Chúng tôi cần 20 kỹ thuật viên bảo trì. Hè này trường có học sinh tốt nghiệp không?"],
       ["School", "Yes, about 60 students in electrical maintenance.", "Có, khoảng 60 em ngành bảo trì điện."],
       ["Linh", "Great. Could we hold a recruitment talk at your school next week?", "Tuyệt. Tuần sau chúng tôi tổ chức buổi giới thiệu tuyển dụng tại trường được không?"],
       ["School", "Sure. How about Wednesday morning?", "Được. Sáng thứ Tư nhé?"],
@@ -171,7 +171,7 @@ b10: {
     { boiCanh: "Báo kết quả không đạt qua điện thoại cho ứng viên vòng cuối.", loi: [
       ["Linh", "Hi Tuan, this is Linh from ABC. Thank you for attending the final interview.", "Chào Tuấn, Linh bên ABC đây. Cảm ơn bạn đã tham gia vòng cuối."],
       ["Tuan", "Thank you. Do you have the result?", "Cảm ơn chị. Có kết quả chưa ạ?"],
-      ["Linh", "Yes. Unfortunately, we decided to choose another candidate with more experience in SAP.", "Có rồi. Rất tiếc, công ty chọn ứng viên khác có nhiều kinh nghiệm SAP hơn."],
+      ["Linh", "Yes. Unfortunately, we've decided to go with another candidate who has more SAP experience.", "Có rồi. Rất tiếc, công ty chọn ứng viên khác có nhiều kinh nghiệm SAP hơn."],
       ["Tuan", "Oh, I see. That's a pity.", "Ồ, em hiểu. Tiếc quá."],
       ["Linh", "The manager liked your attitude very much. With your permission, we'll keep your CV for future openings.", "Quản lý rất thích thái độ của bạn. Nếu bạn đồng ý, công ty giữ CV cho các vị trí sau."],
       ["Tuan", "Yes, please. Thank you for letting me know.", "Vâng ạ. Cảm ơn chị đã báo."]
@@ -186,7 +186,7 @@ b11: {
     ["safety training", "đào tạo an toàn", "Safety training is required for everyone."],
     ["locker", "tủ đồ cá nhân", "You'll get a locker key today."],
     ["canteen", "nhà ăn", "Lunch is served in the canteen at 11:30."],
-    ["bank account", "tài khoản ngân hàng", "Please open a bank account for salary."],
+    ["bank account", "tài khoản ngân hàng", "Please open a bank account for your salary payments."],
     ["photo", "ảnh (thẻ)", "Bring two 3x4 photos."],
     ["copy / certified copy", "bản sao / bản sao công chứng", "Submit a certified copy of your degree."],
     ["probation review", "đánh giá cuối thử việc", "We'll do a probation review after 60 days."],
@@ -211,7 +211,7 @@ b11: {
       ["Lan", "The ERP system is a bit confusing.", "Hệ thống ERP hơi rối ạ."],
       ["Linh", "I understand. I'll ask your buddy to give you a short training this week.", "Chị hiểu. Chị sẽ nhờ người kèm em hướng dẫn thêm trong tuần."],
       ["Lan", "That would be great.", "Vậy thì tốt quá ạ."],
-      ["Linh", "Also, please submit your health certificate by Friday. Your SI registration needs it.", "Nhớ nộp giấy khám sức khỏe trước thứ Sáu nhé. Làm BHXH cần giấy đó."]
+      ["Linh", "Also, please submit your health certificate by Friday. We need it for your social insurance registration.", "Nhớ nộp giấy khám sức khỏe trước thứ Sáu nhé. Làm BHXH cần giấy đó."]
     ] },
     { boiCanh: "Đón chuyên gia người Hàn mới sang làm việc.", loi: [
       ["Linh", "Welcome to Vietnam, Mr. Park. I'm Linh from HR. How was your flight?", "Chào mừng anh Park đến Việt Nam. Tôi là Linh, phòng nhân sự. Chuyến bay thế nào ạ?"],
@@ -281,7 +281,7 @@ b13: {
     ["salary increment", "bậc tăng lương", "The annual increment is 5 percent."],
     ["sign the payroll", "ký bảng lương", "The GD signs the payroll on the 5th."],
     ["confidential", "bảo mật", "Payslips are confidential."],
-    ["gross-up", "quy đổi net sang gross", "We gross-up net salaries for expats."]
+    ["gross up", "quy đổi net sang gross", "We gross up net salaries for expats."]
   ],
   cau: [
     ["Her salary is [pro-rated] because she joined on the 15th.", "Lương cô ấy tính theo ngày vì vào làm ngày 15."],
@@ -295,7 +295,7 @@ b13: {
   hoiThoai: [
     { boiCanh: "Trình bảng lương cho Giám đốc tài chính người Hàn duyệt.", loi: [
       ["Linh", "Mr. Choi, the May payroll register is ready for your approval.", "Anh Choi, bảng lương tháng 5 đã sẵn sàng để anh duyệt."],
-      ["Mr. Choi", "Total payroll is higher than April. Why?", "Tổng lương cao hơn tháng 4. Sao vậy?"],
+      ["Mr. Choi", "Total payroll is higher than in April. Why?", "Tổng lương cao hơn tháng 4. Sao vậy?"],
       ["Linh", "It increased by 4 percent, mainly because of overtime for the urgent order. Also, we had 12 new hires.", "Tăng 4%, chủ yếu do tăng ca cho đơn hàng gấp. Ngoài ra có 12 người mới."],
       ["Mr. Choi", "Did you check it with Accounting?", "Bạn đã đối chiếu với Kế toán chưa?"],
       ["Linh", "Yes. Accounting reconciled the numbers yesterday. There are no differences.", "Rồi ạ. Hôm qua Kế toán đã đối chiếu. Không có chênh lệch."],
@@ -329,7 +329,7 @@ b14: {
   ],
   cau: [
     ["You can check your contribution history on the [VssID] app.", "Bạn kiểm tra quá trình đóng trên ứng dụng VssID."],
-    ["We will [close] your SI book within 14 days after you leave.", "Công ty chốt sổ BHXH trong 14 ngày sau khi bạn nghỉ."],
+    ["We will [close] your SI book within 14 working days after you leave.", "Công ty chốt sổ BHXH trong 14 ngày sau khi bạn nghỉ."],
     ["Please report any occupational [accident] to HR immediately.", "Báo ngay tai nạn lao động cho nhân sự."],
     ["You can apply for unemployment [benefit] within three months.", "Bạn có thể nộp hồ sơ trợ cấp thất nghiệp trong 3 tháng."],
     ["Please give me your social insurance [number].", "Cho tôi mã số BHXH của bạn."],
@@ -343,7 +343,7 @@ b14: {
       ["Employee", "Can I get unemployment benefit?", "Em có được trợ cấp thất nghiệp không?"],
       ["Linh", "Yes, if you contributed for at least 12 months. You must apply at the Employment Service Center within three months.", "Có, nếu em đã đóng ít nhất 12 tháng. Em phải nộp ở Trung tâm Dịch vụ việc làm trong vòng 3 tháng."],
       ["Employee", "What documents do I need?", "Em cần giấy tờ gì?"],
-      ["Linh", "Your SI book, your resignation decision and your citizen ID. I'll give you the decision on your last day.", "Sổ BHXH, quyết định nghỉ việc và CCCD. Chị đưa em quyết định vào ngày cuối."]
+      ["Linh", "Your SI book, your termination decision and your citizen ID. I'll give you the decision on your last day.", "Sổ BHXH, quyết định nghỉ việc và CCCD. Chị đưa em quyết định vào ngày cuối."]
     ] },
     { boiCanh: "Báo cáo tai nạn lao động cho Giám đốc nhà máy người Nhật.", loi: [
       ["Linh", "Mr. Ito, I need to report an occupational accident on Line 2 this morning.", "Anh Ito, tôi cần báo cáo một tai nạn lao động ở Line 2 sáng nay."],
@@ -428,7 +428,7 @@ b16: {
       ["Employee", "I got a salary increase. Do I need a new contract?", "Em được tăng lương. Em có cần ký hợp đồng mới không ạ?"],
       ["Linh", "No, we'll sign a contract annex. It changes only the salary clause.", "Không, mình ký phụ lục hợp đồng. Phụ lục chỉ sửa điều khoản lương."],
       ["Employee", "When does it take effect?", "Khi nào có hiệu lực ạ?"],
-      ["Linh", "From July 1. Your insurance salary will also be updated from that month.", "Từ 1/7. Lương đóng bảo hiểm cũng được cập nhật từ tháng đó."],
+      ["Linh", "From July 1. Your insurance contribution salary will also be updated from that month.", "Từ 1/7. Lương đóng bảo hiểm cũng được cập nhật từ tháng đó."],
       ["Employee", "Where do I sign?", "Em ký ở đâu ạ?"],
       ["Linh", "Here and here. Both parties keep one original copy.", "Ở đây và đây. Mỗi bên giữ một bản gốc."]
     ] },
@@ -445,7 +445,7 @@ b16: {
 b17: {
   tu: [
     ["resignation letter", "đơn xin nghỉ việc", "Please submit a resignation letter."],
-    ["resignation decision", "quyết định thôi việc", "You'll receive the resignation decision on your last day."],
+    ["termination decision", "quyết định thôi việc", "You'll receive the termination decision on your last day."],
     ["leaver", "người nghỉ việc", "We had 12 leavers this month."],
     ["voluntary / involuntary", "tự nguyện / không tự nguyện", "Most turnover is voluntary."],
     ["reprimand", "khiển trách", "The first level of discipline is a reprimand."],
@@ -472,7 +472,7 @@ b17: {
       ["Mr. Han", "A worker stole materials. Can we fire him today?", "Một công nhân trộm vật tư. Hôm nay đuổi việc được không?"],
       ["Linh", "Theft can lead to dismissal, but we must follow the legal process first.", "Trộm cắp có thể bị sa thải, nhưng phải làm đúng quy trình luật trước."],
       ["Mr. Han", "What is the process?", "Quy trình thế nào?"],
-      ["Linh", "We collect evidence, like the camera video. Then we hold a disciplinary meeting with the worker and the trade union, and make minutes.", "Thu thập bằng chứng như video camera. Sau đó họp xử lý kỷ luật có người lao động và công đoàn, lập biên bản."],
+      ["Linh", "We collect evidence, like the camera video. Then we hold a disciplinary meeting with the worker and the trade union, and take minutes.", "Thu thập bằng chứng như video camera. Sau đó họp xử lý kỷ luật có người lao động và công đoàn, lập biên bản."],
       ["Mr. Han", "How long does it take?", "Mất bao lâu?"],
       ["Linh", "About one or two weeks. If we skip steps, the worker can sue us and win.", "Khoảng 1–2 tuần. Nếu bỏ bước, người lao động có thể kiện và thắng."]
     ] },
@@ -539,7 +539,7 @@ b19: {
     ["anonymous", "ẩn danh", "You can send an anonymous complaint."],
     ["suggestion box", "hộp thư góp ý", "We open the suggestion box every week."],
     ["harassment", "quấy rối", "Harassment is not tolerated."],
-    ["discrimination", "phân biệt đối xử", "We don't accept any discrimination."],
+    ["discrimination", "phân biệt đối xử", "We do not tolerate discrimination of any kind."],
     ["fair / unfair", "công bằng / không công bằng", "Workers feel the bonus is unfair."],
     ["strike", "đình công", "A strike can stop production."],
     ["collective dialogue", "đối thoại tập thể", "We hold collective dialogue every quarter."],
@@ -562,9 +562,9 @@ b19: {
     { boiCanh: "Có tin đồn công nhân sắp ngừng việc vì thưởng Tết. Báo cáo sếp.", loi: [
       ["Linh", "Mr. Kim, I need to inform you about a risk. Some workers are unhappy about the Tet bonus.", "Anh Kim, tôi cần báo một rủi ro. Một số công nhân không hài lòng về thưởng Tết."],
       ["Mr. Kim", "What's the problem?", "Vấn đề là gì?"],
-      ["Linh", "This year the bonus is lower than last year, and nobody explained why. Some workers talk about stopping work.", "Năm nay thưởng thấp hơn năm ngoái mà không ai giải thích. Vài người bàn chuyện ngừng việc."],
+      ["Linh", "This year the bonus is lower than last year, and nobody explained why. Some workers are talking about a work stoppage.", "Năm nay thưởng thấp hơn năm ngoái mà không ai giải thích. Vài người bàn chuyện ngừng việc."],
       ["Mr. Kim", "That's serious. What do you suggest?", "Nghiêm trọng đấy. Bạn đề xuất gì?"],
-      ["Linh", "I suggest a meeting with the trade union this week. We explain the business results honestly and listen to their ideas.", "Tôi đề xuất họp với công đoàn trong tuần này. Giải thích thật kết quả kinh doanh và lắng nghe ý kiến."],
+      ["Linh", "I suggest a meeting with the trade union this week. We can explain the business results honestly and listen to their ideas.", "Tôi đề xuất họp với công đoàn trong tuần này. Giải thích thật kết quả kinh doanh và lắng nghe ý kiến."],
       ["Mr. Kim", "OK. Please arrange it for Thursday.", "Được. Sắp xếp vào thứ Năm."]
     ] },
     { boiCanh: "Lên kế hoạch tiệc tất niên với quản lý người Nhật.", loi: [

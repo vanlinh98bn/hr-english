@@ -53,7 +53,7 @@ b02: {
   tu: [
     ["previous", "trước đó", "In my previous job, I handled payroll."],
     ["current", "hiện tại", "My current salary is 13 million."],
-    ["company size", "quy mô công ty", "The company size was about 350 employees."],
+    ["company size", "quy mô công ty", "The company had about 350 employees."],
     ["position", "vị trí, chức vụ", "I held the position of HR Executive."],
     ["main duties", "nhiệm vụ chính", "My main duties were payroll and insurance."],
     ["peak season", "mùa cao điểm", "At peak season, we hired 200 people a day."],
@@ -71,14 +71,14 @@ b02: {
     ["I [handled] both HR and administration.", "Tôi làm cả nhân sự và hành chính."],
     ["I [improved] the onboarding process, so new workers could start the same day.", "Tôi cải tiến quy trình nhận việc để công nhân bắt đầu ngay trong ngày."],
     ["The company had about 10,000 [employees].", "Công ty có khoảng 10.000 nhân viên."],
-    ["I [managed] personnel files on Odoo.", "Tôi quản lý hồ sơ nhân sự trên Odoo."],
+    ["I [managed] personnel files in Odoo.", "Tôi quản lý hồ sơ nhân sự trên Odoo."],
     ["I [left] because I wanted a bigger challenge.", "Tôi nghỉ vì muốn thử thách lớn hơn."]
   ],
   hoiThoai: [
     { boiCanh: "Nhà tuyển dụng hỏi kỹ về công việc ở Seagull.", loi: [
       ["Recruiter", "What were your main duties at Seagull?", "Nhiệm vụ chính của bạn ở Seagull là gì?"],
       ["Linh", "I handled both HR and administration for 80 employees.", "Tôi làm cả nhân sự và hành chính cho 80 nhân viên."],
-      ["Linh", "On the HR side, I managed personnel files on Odoo, did timekeeping and recruited staff for our stores and warehouse.", "Về nhân sự, tôi quản lý hồ sơ trên Odoo, chấm công và tuyển nhân viên cho cửa hàng và kho."],
+      ["Linh", "On the HR side, I managed personnel files in Odoo, did timekeeping and recruited staff for our stores and warehouse.", "Về nhân sự, tôi quản lý hồ sơ trên Odoo, chấm công và tuyển nhân viên cho cửa hàng và kho."],
       ["Recruiter", "And administration?", "Còn hành chính?"],
       ["Linh", "I managed office assets and supplies, handled documents, and worked with the Social Insurance Agency and the Tax Department.", "Tôi quản lý tài sản, văn phòng phẩm, xử lý công văn, và làm việc với cơ quan BHXH, Thuế."],
       ["Recruiter", "What was your biggest achievement there?", "Thành tích lớn nhất ở đó là gì?"],
@@ -109,7 +109,7 @@ b03: {
     ["Maintenance", "bảo trì", "Maintenance fixes the machines."],
     ["interpreter", "phiên dịch viên", "The Korean interpreter supports the GD."],
     ["vacancy", "vị trí trống", "There is a vacancy in QC."],
-    ["report line", "tuyến báo cáo", "Please explain the report line for this role."]
+    ["reporting line", "tuyến báo cáo", "Please explain the reporting line for this role."]
   ],
   cau: [
     ["She is the [head] of the Purchasing department.", "Cô ấy là trưởng phòng Mua hàng."],
@@ -178,7 +178,7 @@ b04: {
     ] },
     { boiCanh: "Họp Teams với trụ sở Hàn Quốc, đường truyền chập chờn.", loi: [
       ["Ms. Yoon", "Linh, can you hear me?", "Linh, bạn nghe tôi không?"],
-      ["Linh", "Yes, but the connection is a bit bad. Could you speak a little more slowly?", "Có, nhưng đường truyền hơi kém. Chị nói chậm hơn chút được không?"],
+      ["Linh", "Yes, but the connection is a bit poor. Could you speak a little more slowly?", "Có, nhưng đường truyền hơi kém. Chị nói chậm hơn chút được không?"],
       ["Ms. Yoon", "Sure. Please share the recruitment report.", "Được. Bạn chia sẻ báo cáo tuyển dụng đi."],
       ["Linh", "OK, let me share my screen. Can everyone see it?", "Vâng, để tôi chia sẻ màn hình. Mọi người thấy không?"],
       ["Ms. Yoon", "Yes, we can see it.", "Có, thấy rồi."],
@@ -218,7 +218,7 @@ b05: {
       ["Subject", "Re: Overtime data for May", "Tiêu đề: Trả lời: Số liệu tăng ca tháng 5"],
       ["Greeting", "Dear Mr. Kim,", "Kính gửi anh Kim,"],
       ["Thanks", "Thank you for your email.", "Cảm ơn email của anh."],
-      ["Answer", "As requested, please find attached the overtime data for May. Total overtime was 3,200 hours, 8 percent lower than April.", "Theo yêu cầu, xin gửi kèm số liệu tăng ca tháng 5. Tổng 3.200 giờ, thấp hơn tháng 4 là 8%."],
+      ["Answer", "As requested, please find attached the overtime data for May. Total overtime was 3,200 hours, 8 percent lower than in April.", "Theo yêu cầu, xin gửi kèm số liệu tăng ca tháng 5. Tổng 3.200 giờ, thấp hơn tháng 4 là 8%."],
       ["Note", "Line 3 had the most overtime because of the urgent order.", "Line 3 tăng ca nhiều nhất vì đơn hàng gấp."],
       ["Closing", "Please let me know if you need any further information.", "Nếu cần thêm thông tin, xin anh cho biết."],
       ["Sign-off", "Best regards, Linh", "Trân trọng, Linh"]

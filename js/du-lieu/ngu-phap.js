@@ -126,7 +126,7 @@ window.NGU_PHAP = [
     ["She has just submitted her resignation letter.", "Cô ấy vừa nộp đơn nghỉ việc."],
     ["I have worked in HR for nearly five years.", "Tôi đã làm nhân sự gần 5 năm."],
     ["He has been with the company since 2019.", "Anh ấy làm ở công ty từ năm 2019."],
-    ["Turnover has decreased by 2 percent.", "Tỷ lệ nghỉ việc đã giảm 2%."]
+    ["Headcount has increased by 20 people.", "Số nhân sự đã tăng thêm 20 người."]
   ],
   loiSai: [
     ["I have sent the email yesterday.", "I sent the email yesterday.", "Có \"yesterday\" → quá khứ đơn."],
@@ -180,7 +180,7 @@ window.NGU_PHAP = [
   ],
   noi: [
     ["Nhân viên báo lương bị thiếu. Hứa sẽ xử lý.", "I'm sorry about that. I'll check your timesheet today, and I'll let you know by tomorrow morning. If it's our mistake, we'll pay the missing amount in the next payroll."],
-    ["Nói kế hoạch tuyển dụng tháng sau.", "Next month, we're going to hire 30 workers for the new line. I'm going to visit two vocational schools and post ads on Facebook groups."]
+    ["Nói kế hoạch tuyển dụng tháng sau.", "Next month, we're going to hire 30 workers for the new line. I'm going to visit two vocational schools and post ads in Facebook groups."]
   ]
 },
 {
@@ -346,7 +346,7 @@ window.NGU_PHAP = [
   baiTap: [
     { loai: "chon", de: "Our time-to-hire is ___ than last year.", pa: ["shorter", "more short", "shortest"], dung: 0, giai: "short → shorter than." },
     { loai: "chon", de: "Referral is the ___ effective channel.", pa: ["more", "most", "much"], dung: 1, giai: "effective (dài) → the most effective." },
-    { loai: "chon", de: "Turnover decreased ___ 2 percent.", pa: ["of", "by", "with"], dung: 1, giai: "Mức thay đổi → by." },
+    { loai: "chon", de: "Headcount decreased ___ 12 people.", pa: ["of", "by", "with"], dung: 1, giai: "Mức thay đổi → by." },
     { loai: "chon", de: "This month's results are ___ than last month's.", pa: ["gooder", "better", "best"], dung: 1, giai: "good → better." },
     { loai: "chon", de: "Headcount rose ___ 340 to 352.", pa: ["from", "by", "at"], dung: 0, giai: "from X to Y." },
     { loai: "sap", cau: "Turnover is lower than last month", vi: "Tỷ lệ nghỉ việc thấp hơn tháng trước" },
@@ -398,7 +398,7 @@ window.NGU_PHAP = [
   congThuc: ["Lý do: because + mệnh đề · because of / due to + danh từ.", "Kết quả: so · therefore · as a result.", "Đối lập: but · however (đầu câu, có dấu phẩy) · although + mệnh đề.", "Bổ sung: and · also · in addition · moreover.", "Thứ tự: first · then · after that · finally.", "Ví dụ: for example · such as."],
   viDu: [
     ["Turnover increased because many workers didn't return after Tet.", "Tỷ lệ nghỉ việc tăng vì nhiều công nhân không quay lại sau Tết."],
-    ["The training was delayed due to the system error.", "Khóa đào tạo bị hoãn do lỗi hệ thống."],
+    ["The training was delayed due to a system error.", "Khóa đào tạo bị hoãn do lỗi hệ thống."],
     ["Orders are increasing. Therefore, we need 30 more workers.", "Đơn hàng đang tăng. Vì vậy chúng tôi cần thêm 30 công nhân."],
     ["The salary is lower than expected. However, the benefits are very good.", "Lương thấp hơn mong đợi. Tuy nhiên phúc lợi rất tốt."],
     ["Although she has little experience, she learns very fast.", "Dù ít kinh nghiệm, cô ấy học rất nhanh."],

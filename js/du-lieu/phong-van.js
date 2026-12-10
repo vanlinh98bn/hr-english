@@ -19,7 +19,7 @@ window.PHONG_VAN = [
   id: "q01", nhom: "chung",
   hoi: "Tell me about yourself.",
   hoiVi: "Hãy giới thiệu về bản thân.",
-  tra: "I'm an HR professional with nearly five years of experience in manufacturing and retail companies, from 80 to 10,000 employees. I have hands-on experience in high-volume recruitment, timekeeping and payroll, social insurance, PIT and labor contracts. At Dreamtech Vietnam, I recruited up to 200 workers a day. Most recently, at Seagull, I handled both HR and administration for 80 employees. Now I'm looking for an opportunity in a multinational company, where I can use my experience and keep improving my English.",
+  tra: "I'm an HR professional with nearly five years of experience in manufacturing and retail companies ranging from 80 to 10,000 employees. I have hands-on experience in high-volume recruitment, timekeeping and payroll, social insurance, PIT and labor contracts. At Dreamtech Vietnam, I recruited up to 200 workers a day. Most recently, at Seagull, I handled both HR and administration for 80 employees. Now I'm looking for an opportunity in a multinational company, where I can use my experience and keep improving my English.",
   traVi: "Tôi là người làm nhân sự với gần 5 năm kinh nghiệm ở các công ty sản xuất và bán lẻ, quy mô từ 80 đến 10.000 nhân viên. Tôi có kinh nghiệm thực tế về tuyển dụng số lượng lớn, chấm công tính lương, BHXH, thuế TNCN và hợp đồng lao động. Ở Dreamtech Việt Nam, tôi tuyển tới 200 công nhân/ngày. Gần nhất ở Seagull, tôi làm cả nhân sự và hành chính cho 80 nhân viên. Giờ tôi tìm cơ hội ở công ty đa quốc gia để dùng kinh nghiệm của mình và tiếp tục nâng cao tiếng Anh.",
   tuKhoa: ["five years|5 years", "manufacturing", "recruitment|recruit", "payroll", "social insurance", "200", "multinational", "opportunity"],
   meo: "Công thức Hiện tại – Quá khứ – Tương lai. Dài 60–90 giây. Đừng kể đời tư (quê quán, gia đình) trừ khi được hỏi."
@@ -112,7 +112,7 @@ window.PHONG_VAN = [
   id: "q11", nhom: "kinh-nghiem",
   hoi: "Tell me about a time you dealt with a difficult employee.",
   hoiVi: "Kể về một lần bạn xử lý một nhân viên khó tính.",
-  tra: "At Dreamtech, a worker called the hotline many times and was very angry because his first salary was lower than he expected. I invited him to the HR office and listened to him. Then I showed him his timesheet and explained that the first month only included 18 working days and probation salary. He understood and calmed down. After that, I added a clear salary explanation to our orientation, and similar complaints decreased.",
+  tra: "At Dreamtech, a worker called the hotline many times and was very angry because his first salary was lower than he expected. I invited him to the HR office and listened to him. Then I showed him his timesheet and explained that the first month only included 18 working days, paid at the probation rate. He understood and calmed down. After that, I added a clear salary explanation to our orientation, and similar complaints decreased.",
   traVi: "Ở Dreamtech, một công nhân gọi hotline nhiều lần, rất bực vì lương tháng đầu thấp hơn mong đợi. Tôi mời anh ấy lên phòng nhân sự và lắng nghe. Sau đó tôi cho xem bảng chấm công, giải thích tháng đầu chỉ có 18 ngày công và lương thử việc. Anh ấy hiểu và bình tĩnh lại. Sau đó tôi thêm phần giải thích lương vào buổi hội nhập, khiếu nại tương tự giảm hẳn.",
   tuKhoa: ["listened|listen", "timesheet", "explained|explain", "probation", "orientation", "decreased|reduced"],
   meo: "Thể hiện 3 kỹ năng: lắng nghe, giải thích bằng dữ liệu, cải tiến quy trình để không lặp lại.",
@@ -122,7 +122,7 @@ window.PHONG_VAN = [
   id: "q12", nhom: "kinh-nghiem",
   hoi: "How do you work with government agencies like Social Insurance or Tax?",
   hoiVi: "Bạn làm việc với cơ quan nhà nước như BHXH, Thuế thế nào?",
-  tra: "I worked directly with the Social Insurance Agency and the Tax Department at Seagull. I submit SI declarations online through iBHXH TS24 and BKAV IVAN, and I prepare quarterly PIT reports. When there is a problem, I call the officer in charge, prepare all documents carefully, and follow up until it is solved. I also keep updated on new regulations, like the new Social Insurance Law.",
+  tra: "I worked directly with the Social Insurance Agency and the Tax Department at Seagull. I submit SI declarations online through iBHXH TS24 and BKAV IVAN, and I prepare quarterly PIT reports. When there is a problem, I call the officer in charge, prepare all documents carefully, and follow up until it is solved. I also keep up to date with new regulations, like the new Social Insurance Law.",
   traVi: "Tôi làm việc trực tiếp với cơ quan BHXH và Thuế ở Seagull. Tôi nộp hồ sơ BHXH trực tuyến qua iBHXH TS24 và BKAV IVAN, lập báo cáo thuế TNCN theo quý. Khi có vướng mắc, tôi gọi cán bộ phụ trách, chuẩn bị hồ sơ cẩn thận và theo dõi đến khi xong. Tôi cũng cập nhật quy định mới, như Luật BHXH mới.",
   tuKhoa: ["Social Insurance", "Tax", "iBHXH|IVAN|online", "quarterly", "follow up|follow-up", "regulations"],
   meo: "Đây là thế mạnh mà ứng viên chỉ giỏi tiếng Anh thường thiếu. Nói tự tin, kể tên phần mềm cụ thể."
@@ -151,7 +151,7 @@ window.PHONG_VAN = [
   id: "q15", nhom: "chuyen-mon",
   hoi: "How much do the employer and the employee contribute to social insurance in Vietnam?",
   hoiVi: "Công ty và người lao động đóng bảo hiểm bao nhiêu ở Việt Nam?",
-  tra: "In total, the employer pays 21.5 percent of the insurance salary: 17.5 percent for social insurance, 3 percent for health insurance and 1 percent for unemployment insurance. The employee pays 10.5 percent: 8 percent for social insurance, 1.5 percent for health insurance and 1 percent for unemployment insurance. The insurance salary has a minimum and a maximum level set by law.",
+  tra: "In total, the employer pays 21.5 percent of the insurance contribution salary: 17.5 percent for social insurance, 3 percent for health insurance and 1 percent for unemployment insurance. The employee pays 10.5 percent: 8 percent for social insurance, 1.5 percent for health insurance and 1 percent for unemployment insurance. This contribution salary has a legal minimum and maximum.",
   traVi: "Tổng cộng công ty đóng 21,5% lương đóng bảo hiểm: 17,5% BHXH, 3% BHYT, 1% BHTN. Người lao động đóng 10,5%: 8% BHXH, 1,5% BHYT, 1% BHTN. Lương đóng bảo hiểm có mức tối thiểu và tối đa theo luật.",
   tuKhoa: ["21.5", "10.5", "17.5", "8 percent|8%|eight percent", "health insurance", "unemployment"],
   meo: "Câu hỏi kiểm tra kiến thức nhanh. Nói con số rõ ràng, chậm rãi. Kiểm tra lại tỷ lệ mới nhất trước buổi phỏng vấn."
@@ -206,7 +206,7 @@ window.PHONG_VAN = [
   id: "q21", nhom: "tinh-huong",
   hoi: "A manager asks you to hire 50 workers in one week. What will you do?",
   hoiVi: "Quản lý yêu cầu tuyển 50 công nhân trong một tuần. Bạn sẽ làm gì?",
-  tra: "First, I will confirm the details with the manager: positions, shifts, requirements and start date. Then I will post job ads on Facebook groups and job sites the same day, contact vocational schools and ask current workers for referrals, maybe with a referral bonus. I will hold group interviews every day and prepare onboarding documents in advance. I will report progress to the manager every day.",
+  tra: "First, I will confirm the details with the manager: positions, shifts, requirements and start date. Then I will post job ads in Facebook groups and on job sites the same day, contact vocational schools and ask current workers for referrals, maybe with a referral bonus. I will hold group interviews every day and prepare onboarding documents in advance. I will report progress to the manager every day.",
   traVi: "Đầu tiên tôi xác nhận chi tiết với quản lý: vị trí, ca, yêu cầu, ngày bắt đầu. Sau đó đăng tin trên nhóm Facebook và trang tuyển dụng ngay trong ngày, liên hệ trường nghề, nhờ công nhân hiện tại giới thiệu, có thể kèm thưởng giới thiệu. Tôi phỏng vấn nhóm mỗi ngày và chuẩn bị sẵn giấy tờ nhận việc. Tôi báo cáo tiến độ cho quản lý mỗi ngày.",
   tuKhoa: ["confirm", "post|job ads", "vocational|schools", "referral", "group interviews|interview", "report|every day"],
   meo: "Câu tình huống: nói theo thứ tự hành động, dùng \"I will\"."

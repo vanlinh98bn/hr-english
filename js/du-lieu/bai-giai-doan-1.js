@@ -37,9 +37,9 @@ BAI.push(
   hoiThoai: {
     boiCanh: "Ngày đầu đi làm, bạn gặp quản lý sản xuất người Hàn Quốc.",
     loi: [
-      ["Mr. Park", "Good morning. Are you the new HR staff?", "Chào buổi sáng. Bạn là nhân viên nhân sự mới à?"],
+      ["Mr. Park", "Good morning. Are you new in HR?", "Chào buổi sáng. Bạn là nhân viên nhân sự mới à?"],
       ["Linh", "Yes. Good morning, Mr. Park. I'm Linh, the new HR & Admin Executive.", "Vâng. Chào anh Park. Tôi là Linh, nhân viên HCNS mới."],
-      ["Mr. Park", "Nice to meet you. What will you do here?", "Rất vui gặp bạn. Bạn sẽ làm gì ở đây?"],
+      ["Mr. Park", "Nice to meet you. What will you be doing here?", "Rất vui gặp bạn. Bạn sẽ làm gì ở đây?"],
       ["Linh", "I'm in charge of recruitment, timekeeping and payroll. I also handle social insurance.", "Tôi phụ trách tuyển dụng, chấm công và tính lương. Tôi cũng làm bảo hiểm xã hội."],
       ["Mr. Park", "Good. We need ten more workers next month.", "Tốt. Tháng sau chúng tôi cần thêm 10 công nhân."],
       ["Linh", "No problem. Please send me a hiring request, and I will start right away.", "Không vấn đề. Anh gửi tôi phiếu đề nghị tuyển dụng, tôi sẽ bắt đầu ngay."],
@@ -104,7 +104,7 @@ BAI.push(
   ],
   viet: {
     de: "Viết 3 câu tiếng Anh tóm tắt công việc ở Ngân Sơn, mỗi câu có một động từ quá khứ.",
-    mau: "At Ngan Son, I prepared monthly payroll for 150 employees. I declared social insurance on BKAV IVAN. I also recruited office staff and production workers."
+    mau: "At Ngan Son, I prepared monthly payroll for 150 employees. I declared social insurance through BKAV IVAN. I also recruited office staff and production workers."
   }
 },
 {
@@ -261,7 +261,7 @@ BAI.push(
     ["deduction", "khoản khấu trừ", "Deductions include insurance and income tax."],
     ["increase / decrease", "tăng / giảm", "Headcount increased by 5 percent."],
     ["on average", "trung bình", "On average, we hire 50 workers a day."],
-    ["per month / a month", "mỗi tháng", "We pay salary once a month."],
+    ["per month / a month", "mỗi tháng", "We pay salaries once a month."],
     ["fiscal year", "năm tài chính", "Our fiscal year starts in April."],
     ["quarter (Q1, Q2...)", "quý", "PIT is reported every quarter."],
     ["in total", "tổng cộng", "In total, 120 people joined in Q1."],
@@ -279,7 +279,7 @@ BAI.push(
     boiCanh: "Giám đốc tài chính người Đài Loan hỏi chi phí bảo hiểm của một nhân viên.",
     loi: [
       ["Mr. Chen", "How much does the company pay for insurance for each employee?", "Công ty đóng bảo hiểm bao nhiêu cho mỗi nhân viên?"],
-      ["Linh", "The company pays 21.5 percent of the insurance salary.", "Công ty đóng 21,5% lương đóng bảo hiểm."],
+      ["Linh", "The company pays 21.5 percent of the insurance contribution salary.", "Công ty đóng 21,5% lương đóng bảo hiểm."],
       ["Mr. Chen", "And the employee?", "Còn người lao động?"],
       ["Linh", "The employee pays 10.5 percent. That's 8 percent for social insurance, 1.5 for health insurance and 1 for unemployment insurance.", "Người lao động đóng 10,5%: 8% BHXH, 1,5% BHYT, 1% BHTN."],
       ["Mr. Chen", "So for a salary of 10 million, the company pays...?", "Vậy lương 10 triệu thì công ty đóng...?"],

@@ -13,7 +13,7 @@ DOC_HIEU.push(
   doan: [
     ["1. Holiday schedule\nThe company will be closed for the Lunar New Year from Thursday, February 4 to Friday, February 12, 2027. All employees will return to work on Monday, February 15. Saturday, January 23 will be a make-up working day.",
      "1. Lịch nghỉ\nCông ty nghỉ Tết Nguyên đán từ thứ Năm 04/02 đến thứ Sáu 12/02/2027. Toàn thể nhân viên đi làm lại vào thứ Hai 15/02. Thứ Bảy 23/01 là ngày làm bù."],
-    ["2. Tet bonus\nAll employees who are working for the company as of January 31, 2027 are eligible for the Tet bonus. Employees with 12 months of service or more will receive one month of basic salary. Employees with less than 12 months of service will receive a pro-rata bonus. The bonus will be paid together with the January payroll on February 2.",
+    ["2. Tet bonus\nAll employees who are employed by the company as of January 31, 2027 are eligible for the Tet bonus. Employees with 12 months of service or more will receive one month of basic salary. Employees with less than 12 months of service will receive a pro-rata bonus. The bonus will be paid together with the January payroll on February 2.",
      "2. Thưởng Tết\nTất cả nhân viên đang làm việc tại công ty tính đến 31/01/2027 đủ điều kiện nhận thưởng Tết. Nhân viên làm từ 12 tháng trở lên được một tháng lương cơ bản. Nhân viên làm chưa đủ 12 tháng được thưởng theo tỷ lệ. Thưởng trả cùng kỳ lương tháng 1 vào ngày 02/02."],
     ["3. Return-after-Tet bonus\nEmployees who return to work on February 15 and work fully until February 28 will receive an additional 500,000 VND in the February salary.",
      "3. Thưởng quay lại sau Tết\nNhân viên đi làm lại ngày 15/02 và làm đủ đến 28/02 sẽ được thêm 500.000 đồng trong lương tháng 2."],
@@ -42,7 +42,7 @@ DOC_HIEU.push(
     ["dismissal", "sa thải"], ["minutes", "biên bản"], ["statute of limitations", "thời hiệu (xử lý)"]
   ],
   doan: [
-    ["Step 1 – Report and investigation\nWhen a violation happens, the direct manager must report it to HR in writing within 2 working days. HR will collect evidence, such as camera records and witness statements, and ask the employee to write an explanation.",
+    ["Step 1 – Report and investigation\nWhen a violation happens, the direct manager must report it to HR in writing within 2 working days. HR will collect evidence, such as CCTV footage and witness statements, and ask the employee to write an explanation.",
      "Bước 1 – Báo cáo và điều tra\nKhi có vi phạm, quản lý trực tiếp phải báo cáo bằng văn bản cho phòng Nhân sự trong 2 ngày làm việc. Phòng Nhân sự thu thập bằng chứng như dữ liệu camera, lời khai nhân chứng, và yêu cầu nhân viên viết bản tường trình."],
     ["Step 2 – Disciplinary meeting\nThe company must prove the employee's fault. The meeting must include the employee and a representative of the trade union. The employee has the right to defend himself or herself, or ask a lawyer or another person to do so. Minutes of the meeting must be signed by all participants.",
      "Bước 2 – Họp xử lý kỷ luật\nCông ty phải chứng minh được lỗi của nhân viên. Cuộc họp phải có mặt nhân viên và đại diện công đoàn. Nhân viên có quyền tự bào chữa hoặc nhờ luật sư, người khác bào chữa. Biên bản cuộc họp phải được tất cả người tham dự ký."],
@@ -106,7 +106,7 @@ DOC_HIEU.push(
   doan: [
     ["4.1 Gifts\nEmployees must not accept gifts, money or entertainment from suppliers, candidates or recruitment agencies that could influence business decisions. Small gifts with a value of less than 500,000 VND, such as Tet cakes or calendars, may be accepted but must be declared to the Compliance team.",
      "4.1 Quà tặng\nNhân viên không được nhận quà, tiền hoặc chiêu đãi từ nhà cung cấp, ứng viên hay công ty tuyển dụng nếu điều đó có thể ảnh hưởng đến quyết định kinh doanh. Quà nhỏ dưới 500.000 đồng, như bánh Tết hay lịch, có thể nhận nhưng phải khai báo với bộ phận Tuân thủ."],
-    ["4.2 Conflicts of interest\nA conflict of interest happens when your personal interests could affect your work decisions. For example: hiring a relative, or choosing a supplier owned by a friend. Employees must declare any possible conflict of interest to their manager and must not take part in the decision.",
+    ["4.2 Conflicts of interest\nA conflict of interest arises when your personal interests could affect your work decisions. For example: hiring a relative, or choosing a supplier owned by a friend. Employees must declare any possible conflict of interest to their manager and must not take part in the decision.",
      "4.2 Xung đột lợi ích\nXung đột lợi ích xảy ra khi lợi ích cá nhân của bạn có thể ảnh hưởng đến quyết định công việc. Ví dụ: tuyển người thân, hoặc chọn nhà cung cấp do bạn bè làm chủ. Nhân viên phải khai báo mọi xung đột lợi ích có thể xảy ra với quản lý và không được tham gia vào quyết định đó."],
     ["4.3 Recruitment\nHR staff must never ask for or accept money from candidates in exchange for a job. This is bribery and will lead to dismissal and may be reported to the police.",
      "4.3 Tuyển dụng\nNhân viên Nhân sự tuyệt đối không được đòi hay nhận tiền của ứng viên để đổi lấy việc làm. Đây là hành vi hối lộ, sẽ bị sa thải và có thể bị báo công an."],

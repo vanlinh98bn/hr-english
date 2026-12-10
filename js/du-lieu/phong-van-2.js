@@ -36,7 +36,7 @@ window.PHONG_VAN.push(
   id: "q36", nhom: "chung",
   hoi: "Have you worked with foreign managers before? How do you adapt to different working styles?",
   hoiVi: "Bạn đã làm việc với quản lý người nước ngoài chưa? Bạn thích nghi với các phong cách làm việc khác nhau thế nào?",
-  tra: "Yes. At Dreamtech, many production managers were Korean. I learned that they expect quick, short reports with numbers, and they want to know about problems early. So I always reported bad news immediately together with a solution. I also learned some basic Korean greetings, which helped build trust. I think the key is to listen carefully, confirm what they need, and keep deadlines.",
+  tra: "Yes. At Dreamtech, many production managers were Korean. I learned that they expect quick, short reports with numbers, and they want to know about problems early. So I always reported bad news immediately together with a solution. I also learned some basic Korean greetings, which helped build trust. I think the key is to listen carefully, confirm what they need, and meet deadlines.",
   traVi: "Có. Ở Dreamtech, nhiều quản lý sản xuất là người Hàn. Tôi học được là họ muốn báo cáo nhanh, ngắn, có số liệu, và muốn biết vấn đề sớm. Vì vậy tôi luôn báo tin xấu ngay kèm giải pháp. Tôi cũng học vài câu chào tiếng Hàn, giúp tạo sự tin tưởng. Tôi nghĩ quan trọng là lắng nghe kỹ, xác nhận lại họ cần gì và giữ đúng hạn.",
   tuKhoa: ["Korean|foreign", "short|quick", "numbers", "early|immediately", "solution", "confirm|deadline"],
   meo: "Công ty Hàn/Nhật rất hay hỏi câu này. Nói một khác biệt văn hóa bạn đã nhận ra và cách bạn điều chỉnh.",
@@ -104,7 +104,7 @@ window.PHONG_VAN.push(
   id: "q43", nhom: "kinh-nghiem",
   hoi: "Tell me about a time you did not meet a target.",
   hoiVi: "Kể về một lần bạn không đạt mục tiêu.",
-  tra: "At Dreamtech, we had a target to hire 10 maintenance technicians in one month, but I only hired 6. The skill requirement was high, and I used the same channels as for operators. I learned that technical roles need different sources. I then contacted vocational colleges and posted on technical Facebook groups. The next month, we filled the remaining 4 positions.",
+  tra: "At Dreamtech, we had a target to hire 10 maintenance technicians in one month, but I only hired 6. The skill requirement was high, and I used the same channels as for operators. I learned that technical roles need different sources. I then contacted vocational colleges and posted in technical Facebook groups. The next month, we filled the remaining 4 positions.",
   traVi: "Ở Dreamtech, mục tiêu là tuyển 10 kỹ thuật viên bảo trì trong một tháng, nhưng tôi chỉ tuyển được 6. Yêu cầu tay nghề cao, mà tôi dùng cùng kênh như tuyển công nhân. Tôi rút ra là vị trí kỹ thuật cần nguồn khác. Sau đó tôi liên hệ các trường cao đẳng nghề và đăng tin trên nhóm Facebook kỹ thuật. Tháng sau, chúng tôi tuyển đủ 4 vị trí còn lại.",
   tuKhoa: ["target", "only|6", "learned|learnt", "vocational|colleges", "technical", "filled|next month"],
   meo: "Thừa nhận thật, nói rõ bài học và hành động sửa sai. Nhà tuyển dụng muốn thấy bạn biết rút kinh nghiệm.",
@@ -115,7 +115,7 @@ window.PHONG_VAN.push(
   id: "q44", nhom: "chuyen-mon",
   hoi: "What is your process when an employee resigns?",
   hoiVi: "Quy trình của bạn khi nhân viên xin nghỉ việc là gì?",
-  tra: "First, I check the notice period in the contract: 45 days for an indefinite-term contract, 30 days for a 12 to 36-month contract. I confirm the last working day in writing and plan the handover with the manager. I also do an exit interview to understand the real reason. On the last day, I collect company assets. Then within 14 working days, I pay the final salary and unused leave, close the social insurance book and return it.",
+  tra: "First, I check the notice period in the contract: 45 days for an indefinite-term contract, 30 days for a 12- to 36-month contract. I confirm the last working day in writing and plan the handover with the manager. I also do an exit interview to understand the real reason. On the last day, I collect company assets. Then within 14 working days, I pay the final salary and unused leave, close the social insurance book and return it.",
   traVi: "Đầu tiên, tôi kiểm tra thời gian báo trước trong hợp đồng: 45 ngày với hợp đồng không xác định thời hạn, 30 ngày với hợp đồng 12–36 tháng. Tôi xác nhận ngày làm việc cuối bằng văn bản và lên kế hoạch bàn giao với quản lý. Tôi cũng phỏng vấn nghỉ việc để hiểu lý do thật. Ngày cuối, tôi thu hồi tài sản công ty. Sau đó trong 14 ngày làm việc, tôi thanh toán lương cuối và tiền phép chưa nghỉ, chốt sổ BHXH và trả sổ.",
   tuKhoa: ["notice", "45|30", "handover", "exit interview", "14 working days|14 days", "social insurance book|book"],
   meo: "Trả lời theo trình tự thời gian và có con số luật. Đây là câu kiểm tra bạn nắm Bộ luật Lao động."
@@ -124,7 +124,7 @@ window.PHONG_VAN.push(
   id: "q45", nhom: "chuyen-mon",
   hoi: "How do you calculate annual leave for employees?",
   hoiVi: "Bạn tính phép năm cho nhân viên thế nào?",
-  tra: "Under the Labor Code, employees with 12 months of service get 12 days of annual leave, and one more day for every five years of service. For employees with less than 12 months, leave is calculated pro-rata by months worked. I track leave on the HR system, remind employees to use it, and follow the company policy on carrying over unused leave. When someone resigns, unused leave is paid in cash.",
+  tra: "Under the Labor Code, employees with 12 months of service get 12 days of annual leave, and one more day for every five years of service. For employees with less than 12 months, leave is calculated pro rata, based on months worked. I track leave on the HR system, remind employees to use it, and follow the company policy on carrying over unused leave. When someone resigns, unused leave is paid in cash.",
   traVi: "Theo Bộ luật Lao động, nhân viên làm đủ 12 tháng có 12 ngày phép năm, cứ 5 năm thâm niên được thêm 1 ngày. Người làm chưa đủ 12 tháng thì tính theo tỷ lệ số tháng làm việc. Tôi theo dõi phép trên hệ thống, nhắc nhân viên dùng phép, và theo quy định công ty về chuyển phép. Khi ai nghỉ việc, phép chưa dùng được trả bằng tiền.",
   tuKhoa: ["12 days", "five years|5 years", "pro-rata|months", "track|system", "carry|carried", "paid|cash"],
   meo: "Nhắc đúng con số luật và phân biệt phần do luật quy định với phần do quy chế công ty quyết định."
@@ -133,7 +133,7 @@ window.PHONG_VAN.push(
   id: "q46", nhom: "chuyen-mon",
   hoi: "How do you handle a disciplinary case correctly under Vietnamese law?",
   hoiVi: "Bạn xử lý một vụ kỷ luật thế nào cho đúng luật Việt Nam?",
-  tra: "First, I collect evidence and ask the employee to write an explanation. The company must prove the employee's fault. Then I organize a disciplinary meeting with the employee and a trade union representative, and we make minutes signed by everyone. The forms are reprimand, extension of the salary increase period, demotion or dismissal. Fines or salary deductions are not allowed. I also check the time limit and make sure the employee is not on sick leave or pregnant.",
+  tra: "First, I collect evidence and ask the employee to write an explanation. The company must prove the employee's fault. Then I organize a disciplinary meeting with the employee and a trade union representative, and we take minutes that everyone signs. The forms are reprimand, extension of the salary increase period, demotion or dismissal. Fines or salary deductions are not allowed. I also check the time limit and make sure the employee is not on sick leave or pregnant.",
   traVi: "Đầu tiên, tôi thu thập bằng chứng và yêu cầu nhân viên viết tường trình. Công ty phải chứng minh lỗi của nhân viên. Sau đó tôi tổ chức họp xử lý kỷ luật có nhân viên và đại diện công đoàn, lập biên bản có chữ ký của mọi người. Các hình thức gồm khiển trách, kéo dài thời hạn nâng lương, cách chức hoặc sa thải. Không được phạt tiền hay trừ lương. Tôi cũng kiểm tra thời hiệu và đảm bảo nhân viên không đang nghỉ ốm hoặc mang thai.",
   tuKhoa: ["evidence", "trade union|union", "minutes", "reprimand|dismissal", "fines|deduction", "time limit|pregnant"],
   meo: "Nhà tuyển dụng nước ngoài rất sợ rủi ro pháp lý. Nhấn mạnh \"the company must prove\" và \"fines are not allowed\"."
@@ -169,7 +169,7 @@ window.PHONG_VAN.push(
   id: "q50", nhom: "chuyen-mon",
   hoi: "Which HR reports and KPIs do you prepare?",
   hoiVi: "Bạn lập những báo cáo và chỉ số nhân sự nào?",
-  tra: "Every month, I prepare a headcount report by department, the number of new hires and leavers, and the turnover rate. I also report overtime hours by department to make sure we stay under the legal limit, and absenteeism. For recruitment, I track time-to-fill and the cost per hire. I use Excel pivot tables and charts, and I always add a short comment about the main changes and the action plan.",
+  tra: "Every month, I prepare a headcount report by department, the number of new hires and leavers, and the turnover rate. I also report absenteeism, and overtime hours by department to make sure we stay under the legal limit. For recruitment, I track time-to-fill and the cost per hire. I use Excel pivot tables and charts, and I always add a short comment about the main changes and the action plan.",
   traVi: "Hằng tháng, tôi lập báo cáo số nhân sự theo phòng ban, số người mới vào, người nghỉ và tỷ lệ nghỉ việc. Tôi cũng báo cáo giờ tăng ca theo phòng để đảm bảo không vượt giới hạn luật, và tỷ lệ vắng mặt. Với tuyển dụng, tôi theo dõi thời gian tuyển và chi phí mỗi lần tuyển. Tôi dùng pivot table và biểu đồ Excel, luôn kèm nhận xét ngắn về thay đổi chính và kế hoạch hành động.",
   tuKhoa: ["headcount", "turnover", "overtime", "absenteeism", "time-to-fill|cost per hire", "pivot|chart"],
   meo: "Nói đúng tên chỉ số bằng tiếng Anh (headcount, turnover rate, time-to-fill). Người phỏng vấn nước ngoài rất quen các từ này."
@@ -188,7 +188,7 @@ window.PHONG_VAN.push(
   id: "q52", nhom: "tinh-huong",
   hoi: "A candidate offers you money to get the job. What do you do?",
   hoiVi: "Một ứng viên đưa tiền cho bạn để được nhận vào làm. Bạn làm gì?",
-  tra: "I would refuse immediately and politely, and explain that our recruitment is based only on ability. I would not accept any gift or money. Then I would report the case to my manager or the compliance team, following the company's code of conduct. I would also make sure the candidate is evaluated fairly like everyone else, or according to the company's decision.",
+  tra: "I would refuse immediately and politely, and explain that our recruitment is based only on ability. I would not accept any gift or money. Then I would report the case to my manager or the compliance team, following the company's code of conduct. After that, the company decides whether the candidate can stay in the process.",
   traVi: "Tôi sẽ từ chối ngay một cách lịch sự và giải thích rằng tuyển dụng chỉ dựa trên năng lực. Tôi không nhận bất kỳ quà hay tiền nào. Sau đó tôi báo cáo trường hợp này cho quản lý hoặc bộ phận tuân thủ, theo quy tắc ứng xử của công ty. Tôi cũng đảm bảo ứng viên được đánh giá công bằng như mọi người, hoặc theo quyết định của công ty.",
   tuKhoa: ["refuse", "ability|fair", "not accept", "report", "manager|compliance", "code of conduct"],
   meo: "Câu hỏi kiểm tra sự liêm chính. Trả lời dứt khoát, không do dự."
@@ -206,9 +206,9 @@ window.PHONG_VAN.push(
   id: "q54", nhom: "tinh-huong",
   hoi: "Two workers have a fight on the production line. What do you do?",
   hoiVi: "Hai công nhân đánh nhau trên dây chuyền. Bạn làm gì?",
-  tra: "First, I make sure everyone is safe and separate the two workers, with help from the team leader and security. If anyone is injured, I arrange first aid. Then I collect facts: camera records, witness statements, and a written explanation from each worker. I stay neutral and don't judge before the investigation. Finally, I follow the disciplinary procedure in the company rules, with the trade union, and I talk to the team about respect at work.",
+  tra: "First, I make sure everyone is safe and separate the two workers, with help from the team leader and security. If anyone is injured, I arrange first aid. Then I collect facts: CCTV footage, witness statements, and a written explanation from each worker. I stay neutral and don't judge before the investigation. Finally, I follow the disciplinary procedure in the company rules, with the trade union, and I talk to the team about respect at work.",
   traVi: "Đầu tiên, tôi đảm bảo mọi người an toàn và tách hai công nhân ra, cùng tổ trưởng và bảo vệ. Nếu có ai bị thương, tôi sắp xếp sơ cứu. Sau đó tôi thu thập sự việc: camera, lời khai nhân chứng, bản tường trình của từng người. Tôi giữ trung lập, không phán xét trước khi điều tra xong. Cuối cùng, tôi làm theo quy trình kỷ luật trong nội quy, có công đoàn, và nói chuyện với cả tổ về sự tôn trọng ở nơi làm việc.",
-  tuKhoa: ["safe|safety", "separate", "first aid|injured", "camera|witness", "neutral", "disciplinary|trade union"],
+  tuKhoa: ["safe|safety", "separate", "first aid|injured", "camera|cctv|witness", "neutral", "disciplinary|trade union"],
   meo: "Trình tự: an toàn trước → điều tra khách quan → xử lý đúng quy trình → phòng ngừa."
 },
 {
@@ -234,7 +234,7 @@ window.PHONG_VAN.push(
   id: "q57", nhom: "ket-thuc",
   hoi: "Are you interviewing with other companies?",
   hoiVi: "Bạn có đang phỏng vấn ở công ty khác không?",
-  tra: "Yes, I'm in the process with two other companies. But your company is my first choice, because the position matches my manufacturing HR experience and I want to work in an international environment. If you make me an offer, I can give you my answer quickly.",
+  tra: "Yes, I'm also in the hiring process with two other companies. But your company is my first choice, because the position matches my manufacturing HR experience and I want to work in an international environment. If you make me an offer, I can give you my answer quickly.",
   traVi: "Có, tôi đang trong quá trình tuyển dụng ở hai công ty khác. Nhưng công ty anh chị là lựa chọn đầu tiên của tôi, vì vị trí phù hợp với kinh nghiệm nhân sự sản xuất của tôi và tôi muốn làm trong môi trường quốc tế. Nếu được mời làm việc, tôi có thể trả lời nhanh.",
   tuKhoa: ["other companies|two", "first choice", "matches|match|fit", "international", "answer quickly|quickly"],
   meo: "Trả lời thật nhưng không kể tên công ty khác. Khẳng định đây là lựa chọn ưu tiên.",
@@ -244,7 +244,7 @@ window.PHONG_VAN.push(
   id: "q58", nhom: "ket-thuc",
   hoi: "Are you willing to work overtime or on weekends when needed?",
   hoiVi: "Bạn có sẵn sàng làm thêm giờ hoặc cuối tuần khi cần không?",
-  tra: "Yes. I understand that HR work has busy periods, like payroll closing, year-end or peak recruitment before Tet. In those times, I'm happy to work extra hours to finish the job. At the same time, I plan my work carefully, so overtime is not needed every day.",
+  tra: "Yes. I understand that HR work has busy periods, like payroll closing, year-end or peak recruitment before Tet. At those times, I'm happy to work extra hours to finish the job. At the same time, I plan my work carefully, so overtime is not needed every day.",
   traVi: "Có. Tôi hiểu công việc nhân sự có giai đoạn cao điểm như chốt lương, cuối năm hay tuyển dụng trước Tết. Những lúc đó, tôi sẵn sàng làm thêm giờ để xong việc. Đồng thời, tôi lên kế hoạch cẩn thận để không phải làm thêm mỗi ngày.",
   tuKhoa: ["yes", "busy|peak", "payroll", "extra hours|overtime", "plan"],
   meo: "Thể hiện sự sẵn sàng, nhưng cũng cho thấy bạn quản lý thời gian tốt."

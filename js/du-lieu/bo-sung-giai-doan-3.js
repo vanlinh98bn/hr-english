@@ -6,7 +6,7 @@ b22: {
     ["shortlisted", "được chọn vào vòng phỏng vấn", "I'm happy to be shortlisted."],
     ["reception", "quầy lễ tân", "Please wait at reception."],
     ["handshake", "cái bắt tay", "Start with a firm handshake."],
-    ["eye contact", "giao tiếp bằng mắt", "Keep eye contact when you speak."],
+    ["eye contact", "giao tiếp bằng mắt", "Make eye contact when you speak."],
     ["confident", "tự tin", "Speak slowly and sound confident."],
     ["nervous", "hồi hộp", "It's normal to feel nervous."],
     ["summary", "tóm tắt", "Give a short summary of your career."],
@@ -73,7 +73,7 @@ b23: {
   hoiThoai: [
     { boiCanh: "Câu hỏi hành vi: một lần bạn chủ động cải tiến công việc (STAR).", loi: [
       ["Interviewer", "Give me an example of a time you took the initiative.", "Kể một lần bạn chủ động trong công việc."],
-      ["Linh (S)", "At Seagull, employee records on Odoo were often out of date.", "Ở Seagull, hồ sơ nhân viên trên Odoo thường không được cập nhật."],
+      ["Linh (S)", "At Seagull, employee records in Odoo were often out of date.", "Ở Seagull, hồ sơ nhân viên trên Odoo thường không được cập nhật."],
       ["Linh (T)", "Nobody asked me, but I wanted the data to be correct for payroll and insurance.", "Không ai giao, nhưng tôi muốn dữ liệu đúng cho lương và bảo hiểm."],
       ["Linh (A)", "I checked all 80 files, made a list of missing information, and set a rule: every contract change is updated in Odoo on the same day.", "Tôi rà 80 hồ sơ, lập danh sách thông tin thiếu, và đặt quy tắc: mọi thay đổi hợp đồng cập nhật lên Odoo trong ngày."],
       ["Linh (R)", "After two months, all records were complete, and insurance declarations had no errors.", "Sau 2 tháng, mọi hồ sơ đầy đủ và khai báo bảo hiểm không còn sai."],

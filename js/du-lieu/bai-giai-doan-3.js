@@ -33,7 +33,7 @@ BAI.push(
     boiCanh: "Mở đầu buổi phỏng vấn thật với HR Manager.",
     loi: [
       ["Interviewer", "Good morning, Linh. Thanks for coming. How are you today?", "Chào Linh. Cảm ơn bạn đã đến. Hôm nay bạn thế nào?"],
-      ["Linh", "Good morning. I'm fine, thank you. And thank you for inviting me.", "Chào chị. Tôi khỏe, cảm ơn chị. Và cảm ơn chị đã mời tôi."],
+      ["Linh", "Good morning. I'm very well, thank you. And thank you for inviting me.", "Chào chị. Tôi khỏe, cảm ơn chị. Và cảm ơn chị đã mời tôi."],
       ["Interviewer", "Did you find our office easily?", "Bạn tìm văn phòng có dễ không?"],
       ["Linh", "Yes, it was easy. I came a bit early.", "Có, dễ ạ. Tôi đến sớm một chút."],
       ["Interviewer", "Great. So, let's start. Tell me about yourself.", "Tốt. Bắt đầu nhé. Hãy giới thiệu về bản thân."],

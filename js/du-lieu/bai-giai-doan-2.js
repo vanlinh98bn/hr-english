@@ -12,7 +12,7 @@ BAI.push(
     ["job description (JD)", "bản mô tả công việc", "Could you check the JD before I post it?"],
     ["requirements", "yêu cầu", "Requirements: high school diploma, able to work shifts."],
     ["responsibilities", "trách nhiệm, nhiệm vụ", "The main responsibilities are packing and checking goods."],
-    ["qualifications", "trình độ, bằng cấp", "Qualifications: Bachelor's degree in HR or related fields."],
+    ["qualifications", "trình độ, bằng cấp", "Qualifications: Bachelor's degree in HR or a related field."],
     ["full-time / part-time", "toàn thời gian / bán thời gian", "This is a full-time position."],
     ["shift work", "làm theo ca", "The job requires shift work, including nights."],
     ["start date", "ngày bắt đầu làm", "What is the expected start date?"],
@@ -62,7 +62,7 @@ BAI.push(
     ["job posting / job ad", "tin tuyển dụng", "I posted the job ad on TopCV and Facebook."],
     ["job fair", "ngày hội việc làm", "We joined a job fair in Bac Giang."],
     ["referral", "giới thiệu (nhân viên giới thiệu người quen)", "Employee referral gives us good candidates."],
-    ["candidate / applicant", "ứng viên", "We received 120 applicants this week."],
+    ["candidate / applicant", "ứng viên", "We received 120 applications this week."],
     ["shortlist", "danh sách rút gọn (ứng viên đạt vòng hồ sơ)", "I shortlisted 10 candidates for interviews."],
     ["screen / screening", "sàng lọc", "I screen CVs every morning."],
     ["phone screening", "phỏng vấn sơ bộ qua điện thoại", "The phone screening takes about 10 minutes."],
@@ -76,16 +76,16 @@ BAI.push(
     ["Are you still [interested] in this position?", "Bạn còn quan tâm đến vị trí này không?"],
     ["Are you [available] for an interview on Tuesday at 2 p.m.?", "Bạn có thể phỏng vấn lúc 2 giờ chiều thứ Ba không?"],
     ["To reduce [no-shows], I call candidates the day before.", "Để giảm ứng viên vắng mặt, tôi gọi nhắc trước một ngày."],
-    ["Employee [referral] brings us loyal workers.", "Nhân viên giới thiệu mang lại công nhân gắn bó."]
+    ["Employee [referral] programs bring us loyal workers.", "Chương trình nhân viên giới thiệu mang lại công nhân gắn bó."]
   ],
   hoiThoai: {
     boiCanh: "Bạn gọi điện cho ứng viên để hẹn phỏng vấn (vị trí văn phòng, ứng viên nói tiếng Anh).",
     loi: [
       ["Linh", "Hello, this is Linh from the HR Department of ABC Company. Am I speaking with Ms. Hoa?", "Xin chào, tôi là Linh, phòng nhân sự công ty ABC. Có phải chị Hoa không ạ?"],
       ["Hoa", "Yes, speaking.", "Vâng, tôi đây."],
-      ["Linh", "We received your application for the Purchasing Staff position. Do you have a few minutes to talk?", "Chúng tôi đã nhận hồ sơ vị trí nhân viên mua hàng của chị. Chị có vài phút không?"],
+      ["Linh", "We received your application for the Purchasing Executive position. Do you have a few minutes to talk?", "Chúng tôi đã nhận hồ sơ vị trí nhân viên mua hàng của chị. Chị có vài phút không?"],
       ["Hoa", "Sure.", "Có ạ."],
-      ["Linh", "Are you still interested in the position? And when can you start if you pass?", "Chị còn quan tâm vị trí này không? Nếu đỗ thì khi nào chị bắt đầu được?"],
+      ["Linh", "Are you still interested in the position? And when could you start if you're selected?", "Chị còn quan tâm vị trí này không? Nếu đỗ thì khi nào chị bắt đầu được?"],
       ["Hoa", "Yes, I am. I can start in two weeks.", "Có. Tôi bắt đầu được sau hai tuần."],
       ["Linh", "Great. Are you available for an interview on Thursday at 9 a.m.?", "Tốt quá. Chị phỏng vấn lúc 9 giờ sáng thứ Năm được không?"],
       ["Hoa", "Yes, that works for me.", "Được ạ."],
@@ -164,7 +164,7 @@ BAI.push(
     ["sign / signature", "ký / chữ ký", "Please sign and return the offer letter by Friday."]
   ],
   cau: [
-    ["I'm happy to [offer] you the position of Sales Staff.", "Tôi vui mừng mời bạn nhận vị trí nhân viên kinh doanh."],
+    ["I'm happy to [offer] you the position of Sales Executive.", "Tôi vui mừng mời bạn nhận vị trí nhân viên kinh doanh."],
     ["The total [package] includes salary, allowances and a 13th-month salary.", "Gói đãi ngộ gồm lương, phụ cấp và lương tháng 13."],
     ["Please [confirm] your acceptance by Friday.", "Vui lòng xác nhận đồng ý trước thứ Sáu."],
     ["[Unfortunately], we have decided to proceed with other candidates.", "Rất tiếc, chúng tôi đã quyết định chọn ứng viên khác."],
@@ -174,7 +174,7 @@ BAI.push(
   hoiThoai: {
     boiCanh: "Bạn gọi báo tin trúng tuyển, ứng viên muốn thương lượng lương.",
     loi: [
-      ["Linh", "Hi Hoa, this is Linh from ABC. I have good news. We'd like to offer you the Purchasing Staff position.", "Chào Hoa, Linh bên ABC đây. Tin vui: chúng tôi mời chị nhận vị trí nhân viên mua hàng."],
+      ["Linh", "Hi Hoa, this is Linh from ABC. I have good news. We'd like to offer you the Purchasing Executive position.", "Chào Hoa, Linh bên ABC đây. Tin vui: chúng tôi mời chị nhận vị trí nhân viên mua hàng."],
       ["Hoa", "Oh, thank you! What's the salary?", "Ồ, cảm ơn! Lương thế nào ạ?"],
       ["Linh", "The gross salary is 13 million a month, plus a lunch allowance and a 13th-month salary.", "Lương gộp 13 triệu/tháng, cộng phụ cấp ăn trưa và lương tháng 13."],
       ["Hoa", "I was hoping for 14 million. Is that possible?", "Tôi mong 14 triệu. Có được không ạ?"],
@@ -290,7 +290,7 @@ BAI.push(
     ["payroll", "bảng lương, việc tính lương", "Payroll is closed on the 28th."],
     ["payslip", "phiếu lương", "Payslips are sent by email on payday."],
     ["basic salary", "lương cơ bản", "Basic salary is stated in the labor contract."],
-    ["insurance salary", "lương đóng bảo hiểm", "The insurance salary is 7 million dong."],
+    ["insurance contribution salary", "lương đóng bảo hiểm", "Her insurance contribution salary is 7 million dong."],
     ["bonus", "thưởng", "The performance bonus is paid quarterly."],
     ["incentive", "tiền thưởng khuyến khích (theo doanh số, năng suất)", "Sales staff receive monthly incentives."],
     ["payday", "ngày trả lương", "Payday is the 10th of every month."],
@@ -358,7 +358,7 @@ BAI.push(
       ["Employee", "Linh, I'm pregnant. What benefits can I get?", "Chị Linh, em có bầu. Em được hưởng chế độ gì ạ?"],
       ["Linh", "Congratulations! You can take six months of maternity leave.", "Chúc mừng em! Em được nghỉ thai sản 6 tháng."],
       ["Employee", "Will I get paid during that time?", "Thời gian đó em có được trả tiền không?"],
-      ["Linh", "Yes. The Social Insurance Agency pays you 100 percent of your average insurance salary, plus a one-time childbirth allowance.", "Có. BHXH trả 100% mức bình quân lương đóng bảo hiểm, cộng trợ cấp một lần khi sinh."],
+      ["Linh", "Yes. The Social Insurance Agency pays you 100 percent of your average insurance contribution salary, plus a one-time childbirth allowance.", "Có. BHXH trả 100% mức bình quân lương đóng bảo hiểm, cộng trợ cấp một lần khi sinh."],
       ["Employee", "What do I need to do?", "Em cần làm gì ạ?"],
       ["Linh", "After the baby is born, send me a copy of the birth certificate. I'll prepare the claim on iBHXH.", "Sau khi sinh, gửi chị bản sao giấy khai sinh. Chị sẽ làm hồ sơ trên iBHXH."],
       ["Employee", "Thank you so much!", "Em cảm ơn chị nhiều!"]
@@ -376,7 +376,7 @@ BAI.push(
   mucTieu: "Giải thích giảm trừ gia cảnh, người phụ thuộc, quyết toán thuế bằng tiếng Anh đơn giản.",
   tu: [
     ["personal income tax (PIT)", "thuế thu nhập cá nhân", "PIT is deducted from your salary every month."],
-    ["taxable income", "thu nhập chịu thuế", "Allowances for lunch are partly not taxable income."],
+    ["taxable income", "thu nhập chịu thuế", "Lunch allowances are partly non-taxable."],
     ["personal deduction", "giảm trừ bản thân", "Every taxpayer has a personal deduction."],
     ["dependent", "người phụ thuộc", "You can register your child as a dependent."],
     ["dependent deduction", "giảm trừ người phụ thuộc", "Each dependent reduces your taxable income."],
@@ -447,7 +447,7 @@ BAI.push(
       ["Mr. Choi", "So what's the problem?", "Vậy thì sao?"],
       ["Linh", "Under the Labor Code, if we continue to employ her, the next contract must be an indefinite-term contract.", "Theo Bộ luật Lao động, nếu tiếp tục làm, hợp đồng tiếp theo phải là không xác định thời hạn."],
       ["Mr. Choi", "I see. Is there any risk for the company?", "Tôi hiểu. Có rủi ro gì cho công ty không?"],
-      ["Linh", "Not really. She can still be dismissed for legal reasons. And it shows we comply with the law.", "Không đáng kể. Vẫn có thể chấm dứt theo căn cứ luật định. Và thể hiện công ty tuân thủ luật."],
+      ["Linh", "Not really. She can still be dismissed on legal grounds. And it shows we comply with the law.", "Không đáng kể. Vẫn có thể chấm dứt theo căn cứ luật định. Và thể hiện công ty tuân thủ luật."],
       ["Mr. Choi", "OK. Please prepare it.", "Được. Chuẩn bị đi."]
     ]
   },
@@ -469,7 +469,7 @@ BAI.push(
     ["handover", "bàn giao công việc", "Please complete the handover before you leave."],
     ["exit interview", "phỏng vấn nghỉ việc", "We do an exit interview with every leaver."],
     ["final settlement", "thanh toán chế độ khi nghỉ", "Final settlement is paid within 14 working days."],
-    ["terminate / termination", "chấm dứt (hợp đồng)", "The company can terminate a contract only for legal reasons."],
+    ["terminate / termination", "chấm dứt (hợp đồng)", "The company can terminate a contract only on legal grounds."],
     ["misconduct", "vi phạm kỷ luật", "Stealing is serious misconduct."],
     ["disciplinary meeting", "cuộc họp xử lý kỷ luật", "The union must attend the disciplinary meeting."],
     ["warning", "khiển trách, cảnh cáo", "This is his first written warning."],
@@ -623,7 +623,7 @@ BAI.push(
       ["Manager", "At 9:30 a.m. at Noi Bai.", "9:30 sáng ở Nội Bài."],
       ["Linh", "I'll book a car to pick them up and three rooms at the hotel near the factory.", "Em đặt xe đón và 3 phòng ở khách sạn gần nhà máy."],
       ["Manager", "Good. They'll have a meeting with the board at 2 p.m.", "Tốt. 2 giờ chiều họ họp với ban giám đốc."],
-      ["Linh", "I'll book the main meeting room and prepare water, fruit and name cards. I'll send you the schedule today.", "Em đặt phòng họp lớn, chuẩn bị nước, hoa quả và bảng tên. Hôm nay em gửi anh lịch trình."]
+      ["Linh", "I'll book the main meeting room and prepare water, fruit and name plates. I'll send you the schedule today.", "Em đặt phòng họp lớn, chuẩn bị nước, hoa quả và bảng tên. Hôm nay em gửi anh lịch trình."]
     ]
   },
   ghiChu: [
@@ -644,7 +644,7 @@ BAI.push(
     ["time-to-hire", "thời gian tuyển (từ khi đăng tin đến khi nhận việc)", "Average time-to-hire is 12 days."],
     ["cost per hire", "chi phí trên mỗi người tuyển", "Cost per hire dropped to 500,000 dong."],
     ["trend", "xu hướng", "There is an upward trend in turnover."],
-    ["compared to / compared with", "so với", "Compared to last month, turnover fell by 1 percent."],
+    ["compared to / compared with", "so với", "Compared to last month, turnover fell by one percentage point."],
     ["peak", "đỉnh", "Turnover peaked after Tet."],
     ["pivot table", "bảng tổng hợp (pivot) trong Excel", "I use pivot tables to summarize leave data."],
     ["VLOOKUP / XLOOKUP", "hàm tra cứu Excel", "I use VLOOKUP to match employee IDs."],

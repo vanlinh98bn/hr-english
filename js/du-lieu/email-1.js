@@ -171,7 +171,7 @@ EMAIL.push(
     ["Nơi đến", "floor|office|reception"],
     ["Trang phục", "dress|wear|casual|shirt"]
   ],
-  mau: "Dear Bao,\n\nWe're happy to welcome you to the team!\n\nPlease bring the following documents on January 4:\n- A copy of your ID card\n- Certificate of residence\n- Health check certificate (within 6 months)\n- 2 photos (3x4)\n- Social insurance book (if you have one)\n- Your bank account number\n\nPlease arrive at 7:45 a.m. and go to the HR office on the 2nd floor. The dress code is business casual: a shirt and trousers are fine.\n\nSee you soon!\n\nBest regards,\nLinh"
+  mau: "Dear Bao,\n\nWe're happy to welcome you to the team!\n\nPlease bring the following documents on January 4:\n- A copy of your ID card\n- Certificate of residence\n- Health certificate (issued within 6 months)\n- 2 photos (3x4)\n- Social insurance book (if you have one)\n- Your bank account number\n\nPlease arrive at 7:45 a.m. and go to the HR office on the 2nd floor. The dress code is business casual: a shirt and trousers are fine.\n\nSee you soon!\n\nBest regards,\nLinh"
 },
 {
   id: "e06", nhom: "Tuyển dụng", tuan: 6,

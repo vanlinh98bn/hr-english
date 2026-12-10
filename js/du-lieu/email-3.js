@@ -33,7 +33,7 @@ EMAIL.push(
     ["Biển tên / nơi đón", "sign|exit|arrival"],
     ["Hỏi thêm thông tin khách", "name|phone"]
   ],
-  mau: "Hi Mr. Park,\n\nI have arranged everything for the two engineers. Here are the details:\n- Hotel: Muong Thanh Bac Ninh, 2 single rooms\n- Check-in: December 21 / Check-out: December 23\n- Airport pick-up: Mr. Hai (driver, 0912 345 678) will meet them at the international arrival exit at 6:30 a.m. with a name sign.\n\nCould you share their full names and phone numbers? I need them for the hotel booking.\n\nBest regards,\nLinh"
+  mau: "Hi Mr. Park,\n\nI have arranged everything for the two engineers. Here are the details:\n- Hotel: Muong Thanh Bac Ninh, 2 single rooms\n- Check-in: December 21 / Check-out: December 23\n- Airport pick-up: Mr. Hai (driver, 0912 345 678) will meet them at the international arrivals exit at 6:30 a.m. with a name sign.\n\nCould you share their full names and phone numbers? I need them for the hotel booking.\n\nBest regards,\nLinh"
 },
 {
   id: "e22", nhom: "Hành chính và nội bộ", tuan: 5,
@@ -297,7 +297,7 @@ EMAIL.push(
     ["Gợi ý làm nhanh / ưu tiên", "first|priority|save time"],
     ["Cảm ơn", "thank"]
   ],
-  mau: "Hi Son,\n\nI understand you're busy with the year-end inventory check.\n\nHowever, the reviews are needed to calculate the Tet bonus and to renew contracts, so next Friday is too late for payroll. Could you send them by Wednesday at the latest?\n\nTo save time, you could do the 6 employees whose contracts end in January first, and send the rest on Wednesday.\n\nThank you for your cooperation.\n\nBest regards,\nLinh"
+  mau: "Hi Son,\n\nI understand you're busy with the year-end inventory check.\n\nHowever, the reviews are needed to calculate the Tet bonus and to renew contracts, so next Friday is too late for payroll. Could you send them by Wednesday at the latest?\n\nTo save time, you could do the reviews for the 6 employees whose contracts end in January first, and send the rest on Wednesday.\n\nThank you for your cooperation.\n\nBest regards,\nLinh"
 },
 {
   id: "e30", nhom: "Hành chính và nội bộ", tuan: 11,

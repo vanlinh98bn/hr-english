@@ -137,7 +137,7 @@ DOC_HIEU.push(
      "2. Cách xin nghỉ\nNhân viên phải gửi đơn nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc. Nghỉ quá 3 ngày liên tiếp phải gửi đơn trước 2 tuần và được Trưởng bộ phận phê duyệt."],
     ["3. Unused leave\nUnused annual leave can be carried over to the following year and must be used before March 31. After this date, carried-over leave will expire. Leave that is not used when an employee resigns will be paid in cash.",
      "3. Phép chưa dùng\nPhép năm chưa dùng được chuyển sang năm sau và phải dùng trước 31/3. Sau ngày này, phép chuyển sang sẽ hết hạn. Phép chưa nghỉ khi nhân viên nghỉ việc sẽ được trả bằng tiền."],
-    ["4. Personal leave with pay\nEmployees are entitled to paid personal leave in these cases: own marriage (3 days), marriage of a child (1 day), death of a parent, spouse or child (3 days).\n5. Sick leave\nSick leave must be supported by a medical certificate. Sick leave allowance is paid by the Social Insurance Agency, not by the company.",
+    ["4. Personal leave with pay\nEmployees are entitled to paid personal leave in these cases: own marriage (3 days), marriage of a child (1 day), death of a parent, spouse or child (3 days).\n5. Sick leave\nSick leave must be supported by a medical certificate. Sickness benefit is paid by the Social Insurance Agency, not by the company.",
      "4. Nghỉ việc riêng có lương\nNhân viên được nghỉ việc riêng hưởng lương trong các trường hợp: bản thân kết hôn (3 ngày), con kết hôn (1 ngày), bố mẹ, vợ/chồng hoặc con mất (3 ngày).\n5. Nghỉ ốm\nNghỉ ốm phải có giấy chứng nhận của cơ sở y tế. Trợ cấp ốm đau do cơ quan BHXH chi trả, không phải công ty."]
   ],
   hoi: [

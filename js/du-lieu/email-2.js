@@ -98,7 +98,7 @@ EMAIL.push(
     ["Giấy tờ sau sinh", "birth certificate|certificate"],
     ["Báo ngày nghỉ trước", "advance|before|let me know"]
   ],
-  mau: "Dear Trang,\n\nCongratulations!\n\nYou are entitled to 6 months of maternity leave. The maternity benefit is paid by the Social Insurance Agency, and the company will submit the documents for you.\n\nAfter the birth, please send us a copy of the birth certificate or the hospital's birth certificate. Also, please let me know your planned start date of leave at least 2 weeks in advance.\n\nIf you have any questions, feel free to ask me.\n\nBest regards,\nLinh"
+  mau: "Dear Trang,\n\nCongratulations!\n\nYou are entitled to 6 months of maternity leave. The maternity benefit is paid by the Social Insurance Agency, and the company will submit the documents for you.\n\nAfter the birth, please send us a copy of the birth certificate or the birth notice from the hospital. Also, please let me know your planned start date of leave at least 2 weeks in advance.\n\nIf you have any questions, feel free to ask me.\n\nBest regards,\nLinh"
 },
 {
   id: "e14", nhom: "Lương và phúc lợi", tuan: 6,
@@ -148,7 +148,7 @@ EMAIL.push(
   cum: [
     ["Under the Labor Code, ... is not mandatory.", "Theo Bộ luật Lao động, ... không bắt buộc."],
     ["It depends on the company's business results.", "Tùy thuộc kết quả kinh doanh của công ty."],
-    ["However, it is a common practice in Vietnam.", "Tuy nhiên, đây là thông lệ phổ biến ở Việt Nam."],
+    ["However, it is common practice in Vietnam.", "Tuy nhiên, đây là thông lệ phổ biến ở Việt Nam."],
     ["Most factories in this area pay ...", "Phần lớn nhà máy trong khu vực trả ..."],
     ["I recommend that we ...", "Em đề xuất chúng ta ..."]
   ],
@@ -164,7 +164,7 @@ EMAIL.push(
     ["Đề xuất của bạn", "recommend|suggest"],
     ["Lý do: giữ người sau Tết", "turnover|retain|keep|after tet"]
   ],
-  mau: "Dear Mr. Chen,\n\nUnder the Labor Code, the 13th-month salary is not mandatory. The company can decide based on business results.\n\nHowever, it is a common practice in Vietnam, and workers expect it. Most factories in this industrial park pay one month of basic salary.\n\nI recommend that we pay one month of basic salary and announce it before mid-January. This will help us keep workers after Tet.\n\nBest regards,\nLinh"
+  mau: "Dear Mr. Chen,\n\nUnder the Labor Code, the 13th-month salary is not mandatory. The company can decide based on business results.\n\nHowever, it is common practice in Vietnam, and workers expect it. Most factories in this industrial park pay one month of basic salary.\n\nI recommend that we pay one month of basic salary and announce it before mid-January. This will help us keep workers after Tet.\n\nBest regards,\nLinh"
 },
 {
   id: "e16", nhom: "Lương và phúc lợi", tuan: 8,
@@ -296,7 +296,7 @@ EMAIL.push(
     ["Trả tài sản (laptop, thẻ)", "laptop|card|return"],
     ["Hẹn exit interview / cảm ơn", "exit interview|thank"]
   ],
-  mau: "Dear Tuan,\n\nWe have received your resignation letter. We confirm that your last working day is January 29, which meets the 45-day notice period.\n\nPlease complete the handover to Ms. Hanh by January 27, and return your laptop and employee ID card on your last day. We would also like to have a short exit interview with you next week.\n\nThank you for your contribution over the past three years. We wish you all the best.\n\nBest regards,\nLinh"
+  mau: "Dear Tuan,\n\nWe have received your resignation letter. We confirm that your last working day is January 29, which meets the 45-day notice requirement.\n\nPlease complete the handover to Ms. Hanh by January 27, and return your laptop and employee ID card on your last day. We would also like to have a short exit interview with you next week.\n\nThank you for your contribution over the past three years. We wish you all the best.\n\nBest regards,\nLinh"
 },
 {
   id: "e20", nhom: "Lương và phúc lợi", tuan: 10,
