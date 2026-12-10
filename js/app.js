@@ -81,12 +81,16 @@ BAI.forEach(function (b) {
   var bs = (window.BO_SUNG || {})[b.id] || {};
   if (bs.tu) b.tu = b.tu.concat(bs.tu);
   if (bs.cau) b.cau = b.cau.concat(bs.cau);
-  b.hoiThoaiDs = [b.hoiThoai].concat(bs.hoiThoai || []);
+  b.hoiThoaiDs = (Array.isArray(b.hoiThoai) ? b.hoiThoai : [b.hoiThoai]).concat(bs.hoiThoai || []);
 });
+// Bài chính (26 bài lộ trình) và bài nhánh Giao tiếp (nhom: "gt", số hiệu C1, C2...).
+var BAI_CHINH = BAI.filter(function (b) { return !b.nhom; });
+var BAI_GT = BAI.filter(function (b) { return b.nhom === "gt"; });
 var BAI_THEO_ID = {};
 var TU_THEO_ID = {};
-BAI.forEach(function (b, i) {
-  b.so = i + 1;
+BAI_CHINH.forEach(function (b, i) { b.so = i + 1; });
+BAI_GT.forEach(function (b, i) { b.so = "C" + (i + 1); });
+BAI.forEach(function (b) {
   BAI_THEO_ID[b.id] = b;
   b.tu.forEach(function (t, j) { TU_THEO_ID[b.id + "-" + j] = { id: b.id + "-" + j, en: t[0], vi: t[1], vd: t[2] || "", bai: b.id }; });
 });
@@ -101,11 +105,14 @@ var GIAI_DOAN = [
 ];
 
 function tienDoBai() { return docKho("hre-bai", {}); }
-function baiTiepTheo() {
+// Bài chưa xong đầu tiên trong cùng nhánh (mặc định: 26 bài lộ trình chính).
+function baiTiepTheo(nhom) {
   var td = tienDoBai();
-  for (var i = 0; i < BAI.length; i++) if (!(td[BAI[i].id] && td[BAI[i].id].xong)) return BAI[i];
+  var ds = nhom === "gt" ? BAI_GT : BAI_CHINH;
+  for (var i = 0; i < ds.length; i++) if (!(td[ds[i].id] && td[ds[i].id].xong)) return ds[i];
   return null;
 }
+function trangNhanh(b) { return b.nhom === "gt" ? "#/lo-trinh/giao-tiep" : "#/lo-trinh"; }
 
 // ================= ĐỌC TO (Text-to-speech) =================
 var GIONG = [];
@@ -326,7 +333,7 @@ function nutDoc(chu, nhan) {
 function veTrangChu() {
   var cd = caiDat();
   var td = tienDoBai();
-  var xong = BAI.filter(function (b) { return td[b.id] && td[b.id].xong; }).length;
+  var xong = BAI_CHINH.filter(function (b) { return td[b.id] && td[b.id].xong; }).length;
   var tuan = cd.batDau ? Math.min(12, Math.floor(soNgayGiua(cd.batDau, homNay()) / 7) + 1) : 1;
   var tiep = baiTiepTheo();
   var denHan = theDenHan().length;
@@ -339,8 +346,8 @@ function veTrangChu() {
   var html = '<section class="the noi-bat"><p class="ghi-chu nho">Lộ trình 12 tuần · Tuần ' + tuan + "</p>" +
     "<h1>Chào Linh 👋</h1>" +
     '<p class="ghi-chu">Mục tiêu: làm việc và phỏng vấn tự tin bằng tiếng Anh ở công ty FDI và công ty Âu – Mỹ.</p>' +
-    '<div class="thanh" aria-label="Tiến độ"><i style="width:' + Math.round(xong * 100 / BAI.length) + '%"></i></div>' +
-    '<p class="ghi-chu nho" style="margin-top:6px">Đã xong ' + xong + "/" + BAI.length + " bài · Chuỗi " + chuoiNgay() + " ngày học</p></section>";
+    '<div class="thanh" aria-label="Tiến độ"><i style="width:' + Math.round(xong * 100 / BAI_CHINH.length) + '%"></i></div>' +
+    '<p class="ghi-chu nho" style="margin-top:6px">Đã xong ' + xong + "/" + BAI_CHINH.length + " bài · Chuỗi " + chuoiNgay() + " ngày học</p></section>";
 
   html += '<section class="the"><h2>Hôm nay học gì?</h2><ul class="ds">';
   if (tiep) {
@@ -353,6 +360,11 @@ function veTrangChu() {
   if (np) {
     html += '<li><span class="nhan-nho xanh">Ngữ pháp</span><div class="noi-dung"><b>' + esc(np.tenVi) + '</b><div class="phu">' + esc(np.ten) + " · khoảng 15 phút</div></div>" +
       '<a class="nut-gat" href="#/ngu-phap/' + np.id + '">Học</a></li>';
+  }
+  var gt = baiTiepTheo("gt");
+  if (gt) {
+    html += '<li><span class="nhan-nho xanh">Giao tiếp</span><div class="noi-dung"><b>Bài ' + gt.so + ": " + esc(gt.tenVi) + '</b><div class="phu">' + esc(gt.ten) + " · Tuần " + gt.tuan + "</div></div>" +
+      '<a class="nut-gat" href="#/bai/' + gt.id + '">Học</a></li>';
   }
   html += '<li><span class="nhan-nho vang">Thẻ từ</span><div class="noi-dung"><b>' + (denHan ? denHan + " thẻ cần ôn" : "Không có thẻ đến hạn") + '</b><div class="phu">Khoảng 10 phút</div></div>' +
     '<a class="nut-gat" href="#/the">Ôn</a></li>';
@@ -378,7 +390,7 @@ function veTrangChu() {
 
 // ================= LỘ TRÌNH =================
 // Các nhánh học. Thêm nhánh mới: thêm một dòng ở đây và một hàm vẽ danh sách.
-var NHANH = [["", "Nghiệp vụ HR"], ["ngu-phap", "Ngữ pháp"]];
+var NHANH = [["", "Nghiệp vụ HR"], ["ngu-phap", "Ngữ pháp"], ["giao-tiep", "Giao tiếp"]];
 function veLoTrinh(nhanh) {
   nhanh = nhanh || "";
   var html = "<h1>Lộ trình 12 tuần</h1>" +
@@ -386,6 +398,7 @@ function veLoTrinh(nhanh) {
       return '<a href="#/lo-trinh' + (n[0] ? "/" + n[0] : "") + '"' + (n[0] === nhanh ? ' class="dang-mo"' : "") + ">" + n[1] + "</a>";
     }).join("") + "</nav>";
   if (nhanh === "ngu-phap") return html + veDsNguPhap();
+  if (nhanh === "giao-tiep") return html + veDsGiaoTiep();
   var td = tienDoBai();
   html += '<p class="ghi-chu">Học theo thứ tự. Mỗi bài có từ vựng, mẫu câu, hội thoại thực tế và bài tập. Xong bài khi bài tập đạt từ 70%.</p>';
   GIAI_DOAN.forEach(function (gd) {
@@ -405,6 +418,19 @@ function veLoTrinh(nhanh) {
     html += "</section>";
   });
   return html;
+}
+function veDsGiaoTiep() {
+  var td = tienDoBai();
+  var xong = BAI_GT.filter(function (b) { return (td[b.id] || {}).xong; }).length;
+  return '<section class="the"><h2>Giao tiếp hằng ngày và họp hành</h2><p class="ghi-chu">' + BAI_GT.length + " bài: chào hỏi, điện thoại, nhờ việc, hỏi lại khi không hiểu, xin lỗi, báo cáo trong họp, nêu ý kiến, họp online, chủ trì họp, làm việc với sếp nước ngoài. Học xen kẽ với bài nghiệp vụ, theo tuần gợi ý.</p>" +
+    '<div class="thanh" style="margin-bottom:12px"><i style="width:' + Math.round(xong * 100 / BAI_GT.length) + '%"></i></div>' +
+    BAI_GT.map(function (b) {
+      var t = td[b.id] || {};
+      var lop = t.xong ? "xong" : t.mo ? "dang-hoc" : "";
+      return '<a class="dong-bai ' + lop + '" href="#/bai/' + b.id + '"><span class="so-bai">' + (t.xong ? "✓" : b.so) + "</span>" +
+        '<span style="flex:1;min-width:0"><span class="ten">' + esc(b.tenVi) + '</span><br><span class="phu">' + esc(b.ten) + " · Tuần " + b.tuan +
+        (t.diem != null ? " · Bài tập " + t.diem + "%" : "") + "</span></span></a>";
+    }).join("") + "</section>";
 }
 function veDsNguPhap() {
   var td = tienDoNguPhap();
@@ -456,7 +482,7 @@ function veBuoc(b, buoc, n) {
   buoc.forEach(function (x, k) { if (x.phan !== "mo" && !phanDs.some(function (p) { return p.phan === x.phan; })) phanDs.push({ phan: x.phan, dau: k }); });
   var soCuaPhan = buoc.filter(function (x) { return x.phan === s.phan; }).length;
   var thuTu = s.i != null ? " " + (s.i + 1) + "/" + soCuaPhan : "";
-  var html = '<div class="dau-buoc"><a href="#/lo-trinh" class="dong-bai-x" aria-label="Thoát bài">✕</a>' +
+  var html = '<div class="dau-buoc"><a href="' + trangNhanh(b) + '" class="dong-bai-x" aria-label="Thoát bài">✕</a>' +
     '<div style="flex:1;min-width:0"><div class="ghi-chu nho">Bài ' + b.so + " · " + TEN_PHAN[s.phan] + thuTu + "</div>" +
     '<div class="thanh"><i style="width:' + Math.round(n * 100 / (buoc.length - 1)) + '%"></i></div></div></div>' +
     '<nav class="phan-bai">' + phanDs.map(function (p) {
@@ -520,7 +546,7 @@ function veBuoc(b, buoc, n) {
 
   if (!anThanh) {
     html += '<div class="thanh-buoc">' +
-      (n > 0 ? '<a class="nut-gat nut-lui" href="#/bai/' + b.id + "/" + (n - 1) + '" aria-label="Bước trước">←</a>' : '<a class="nut-gat nut-lui" href="#/lo-trinh" aria-label="Thoát">✕</a>') +
+      (n > 0 ? '<a class="nut-gat nut-lui" href="#/bai/' + b.id + "/" + (n - 1) + '" aria-label="Bước trước">←</a>' : '<a class="nut-gat nut-lui" href="' + trangNhanh(b) + '" aria-label="Thoát">✕</a>') +
       '<button type="button" class="nut-chinh nut-tiep" id="nut-tiep-buoc" data-bai="' + b.id + '" data-n="' + n + '">' + nutTiep + "</button></div>";
   }
   return html;
@@ -705,7 +731,7 @@ function veKetQuaBaiTap() {
   td[BT.bai.id] = t;
   ghiKho("hre-bai", td);
   danhDauHoc();
-  var tiep = baiTiepTheo();
+  var tiep = baiTiepTheo(BT.bai.nhom);
   $("#bai-tap").innerHTML = '<section class="the" style="text-align:center"><div class="diem-lon">' + diem + "%</div>" +
     "<p>" + (diem >= 90 ? "Xuất sắc! 🎉" : diem >= 70 ? "Đạt! Bài này đã hoàn thành. ✓" : "Chưa đạt 70%. Xem lại từ vựng và mẫu câu rồi làm lại nhé.") + "</p>" +
     (BT.sai.length ? '<div style="text-align:left"><h3>Câu làm sai</h3><ul class="ds">' + BT.sai.map(function (c) {
@@ -1143,7 +1169,7 @@ function veTienDo() {
   var tbPv = diemPv.length ? Math.round(diemPv.reduce(function (a, b) { return a + b; }, 0) / diemPv.length) : 0;
   var html = "<h1>Tiến độ và cài đặt</h1>" +
     '<div class="luoi-so" style="margin-bottom:14px">' +
-    '<div class="o-so"><b>' + BAI.filter(function (b) { return (td[b.id] || {}).xong; }).length + "/" + BAI.length + "</b><span>bài đã xong</span></div>" +
+    '<div class="o-so"><b>' + BAI_CHINH.filter(function (b) { return (td[b.id] || {}).xong; }).length + "/" + BAI_CHINH.length + "</b><span>bài đã xong</span></div>" +
     '<div class="o-so"><b>' + thuoc + "/" + Object.keys(the).length + "</b><span>từ đã nhớ chắc (ôn ≥ 3 lần)</span></div>" +
     '<div class="o-so"><b>' + Object.keys(pv).length + "/" + PHONG_VAN.length + "</b><span>câu phỏng vấn đã luyện</span></div>" +
     '<div class="o-so"><b>' + tbPv + "%</b><span>điểm phỏng vấn trung bình</span></div>" +
@@ -1155,7 +1181,11 @@ function veTienDo() {
     var x = ds.filter(function (b) { return (td[b.id] || {}).xong; }).length;
     return '<p style="margin:10px 0 4px"><b>Giai đoạn ' + gd.so + ": " + gd.ten + '</b> <span class="ghi-chu nho">' + x + "/" + ds.length + " bài</span></p>" +
       '<div class="thanh"><i style="width:' + Math.round(x * 100 / ds.length) + '%"></i></div>';
-  }).join("") + "</section>";
+  }).join("") + (function () {
+    var x = BAI_GT.filter(function (b) { return (td[b.id] || {}).xong; }).length;
+    return '<p style="margin:10px 0 4px"><b>Giao tiếp và họp hành</b> <span class="ghi-chu nho">' + x + "/" + BAI_GT.length + " bài</span></p>" +
+      '<div class="thanh"><i style="width:' + Math.round(x * 100 / BAI_GT.length) + '%"></i></div>';
+  })() + "</section>";
 
   var luaGiong = GIONG.length ? '<label class="nhan" for="cd-giong">Giọng đọc</label><select id="cd-giong"><option value="">Tự chọn</option>' +
     GIONG.map(function (g) { return '<option value="' + esc(g.name) + '"' + (g.name === cd.giong ? " selected" : "") + ">" + esc(g.name + " (" + g.lang + ")") + "</option>"; }).join("") + "</select>" : "";
