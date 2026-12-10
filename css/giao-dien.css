@@ -270,3 +270,9 @@ details.the[open] > summary { margin-bottom: 10px; }
 .vb-bang td .vb-vi { margin-top: 0; font-size: .8rem; }
 .vb-bang tr.dau td { font-weight: 700; background: var(--ngoc-nhat); }
 .tab-bai { flex-wrap: wrap; }
+
+/* Nghe chép chính tả */
+.cau-chep { font-size: 1.1rem; line-height: 1.6; margin-top: 6px; }
+.cau-chep .dung, p .dung { color: var(--xanh-la); font-weight: 600; }
+.cau-chep .sai, p .sai { color: var(--do); font-weight: 600; text-decoration: underline wavy; }
+#chep-o { font-size: 1.05rem; text-align: center; }

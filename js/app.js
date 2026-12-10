@@ -378,6 +378,8 @@ function veTrangChu() {
     html += '<li><span class="nhan-nho vang">Đọc</span><div class="noi-dung"><b>' + esc(dh.tenVi) + '</b><div class="phu">' + esc(dh.loai) + " · khoảng 15 phút</div></div>" +
       '<a class="nut-gat" href="#/doc/' + dh.id + '">Đọc</a></li>';
   }
+  html += '<li><span class="nhan-nho">Nghe chép</span><div class="noi-dung"><b>Nghe và gõ lại 10 câu</b><div class="phu">Câu từ các bài đã học · khoảng 10 phút</div></div>' +
+    '<a class="nut-gat" href="#/lo-trinh/chep">Chép</a></li>';
   html += '<li><span class="nhan-nho vang">Thẻ từ</span><div class="noi-dung"><b>' + (denHan ? denHan + " thẻ cần ôn" : "Không có thẻ đến hạn") + '</b><div class="phu">Khoảng 10 phút</div></div>' +
     '<a class="nut-gat" href="#/the">Ôn</a></li>';
   if (goiY) {
@@ -402,7 +404,7 @@ function veTrangChu() {
 
 // ================= LỘ TRÌNH =================
 // Các nhánh học. Thêm nhánh mới: thêm một dòng ở đây và một hàm vẽ danh sách.
-var NHANH = [["", "Nghiệp vụ HR"], ["ngu-phap", "Ngữ pháp"], ["giao-tiep", "Giao tiếp"], ["email", "Email"], ["doc", "Đọc"]];
+var NHANH = [["", "Nghiệp vụ HR"], ["ngu-phap", "Ngữ pháp"], ["giao-tiep", "Giao tiếp"], ["email", "Email"], ["doc", "Đọc"], ["chep", "Nghe chép"]];
 function veLoTrinh(nhanh) {
   nhanh = nhanh || "";
   var html = "<h1>Lộ trình 12 tuần</h1>" +
@@ -413,6 +415,7 @@ function veLoTrinh(nhanh) {
   if (nhanh === "giao-tiep") return html + veDsGiaoTiep();
   if (nhanh === "email") return html + veDsEmail();
   if (nhanh === "doc") return html + veDsDoc();
+  if (nhanh === "chep") return html + veChep();
   var td = tienDoBai();
   html += '<p class="ghi-chu">Học theo thứ tự. Mỗi bài có từ vựng, mẫu câu, hội thoại thực tế và bài tập. Xong bài khi bài tập đạt từ 70%.</p>';
   GIAI_DOAN.forEach(function (gd) {
