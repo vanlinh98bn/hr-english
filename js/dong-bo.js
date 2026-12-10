@@ -32,6 +32,7 @@ var DB_TU_GHI = false;         // đang chép dữ liệu máy chủ vào máy: 
 var DB_HEN_GUI_LAI = false;    // có thay đổi trong lúc đang gửi
 
 function dbCoTheDung() {
+  if (/github\.io$/.test(location.hostname)) return false;   // GitHub Pages không có máy chủ đồng bộ
   return location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
 }
 

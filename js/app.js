@@ -1169,7 +1169,7 @@ function veTienDo() {
     '<p class="ghi-chu nho">Trên điện thoại Android, nếu bật ghi âm mà micro không nhận giọng nói thì tắt mục này.</p>' +
     '<p><label><input type="checkbox" id="cd-doc-the"' + (cd.tuDocThe ? " checked" : "") + "> Tự đọc từ khi mở thẻ từ</label></p></section>";
 
-  if (typeof veDongBo === "function") html += veDongBo();
+  if (typeof veDongBo === "function" && !/github\.io$/.test(location.hostname)) html += veDongBo();
 
   html += '<section class="the"><h2>Sao lưu tiến độ</h2><p class="ghi-chu">Xuất tệp để cất giữ, hoặc nhập lại khi đổi máy (nếu không dùng đồng bộ).</p>' +
     '<div class="hang-nut"><button type="button" class="nut-gat" id="xuat-tep">Xuất tệp sao lưu</button>' +
