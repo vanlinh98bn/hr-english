@@ -256,3 +256,17 @@ body.trong-bai { padding-bottom: 96px; }
 .ds-y li.thieu { color: var(--do); }
 details.the > summary { cursor: pointer; font-weight: 600; }
 details.the[open] > summary { margin-bottom: 10px; }
+
+/* Đọc văn bản HR */
+.van-ban { font-size: .97rem; }
+.vb-loai { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--chu-phu); }
+.vb-tieu-de { font-weight: 700; margin: 2px 0 10px; line-height: 1.4; }
+.vb-doan { border-top: 1px solid var(--vien); padding: 10px 0; }
+.vb-en { white-space: pre-wrap; line-height: 1.6; }
+.vb-vi { white-space: pre-wrap; color: var(--chu-phu); font-size: .9rem; line-height: 1.5; margin-top: 6px; }
+.vb-bang { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: .92rem; }
+.vb-bang td { border-bottom: 1px solid var(--vien); padding: 6px 4px; vertical-align: top; }
+.vb-bang td:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.vb-bang td .vb-vi { margin-top: 0; font-size: .8rem; }
+.vb-bang tr.dau td { font-weight: 700; background: var(--ngoc-nhat); }
+.tab-bai { flex-wrap: wrap; }
