@@ -241,7 +241,44 @@ function dbTaoMa() {
 function dbMaDep(ma) { return ma.replace(/(.{4})(?=.)/g, "$1-"); }
 
 function dbLinkNoi(ma) {
-  return location.origin + location.pathname + "#/dong-bo/" + dbMaDep(ma);
+  return location.origin + location.pathname + "?dong-bo=" + dbMaDep(ma) + "#/tien-do";
+}
+
+// Máy đã bật đồng bộ thì địa chỉ trang luôn mang "?dong-bo=<mã>" (phần # vẫn dùng để chuyển trang).
+// Nhờ vậy "Thêm vào màn hình chính", mở bằng trình duyệt khác hay chép địa chỉ đều giữ được mã: icon trên
+// màn hình chính (trên iPhone có kho lưu riêng, không chung với Safari) mở ra là tự nối mã và lấy tiến độ về.
+function dbGanMaVaoDiaChi() {
+  try {
+    var u = new URL(location.href), moi = DB ? dbMaDep(DB.ma) : null;
+    if (u.searchParams.get("dong-bo") !== moi) {
+      if (moi) u.searchParams.set("dong-bo", moi); else u.searchParams.delete("dong-bo");
+      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    }
+  } catch (e) {}
+  dbCapNhatManifest();
+}
+
+// Ứng dụng cài từ trình duyệt mở bằng start_url của manifest chứ không bằng địa chỉ đang xem:
+// thay manifest bằng bản có start_url kèm mã (id giữ như cũ để không thành ứng dụng khác).
+var DB_MANIFEST_GOC = null;
+function dbCapNhatManifest() {
+  var the = document.querySelector('link[rel="manifest"]');
+  if (!the || !window.fetch || !window.Blob || !window.URL || !URL.createObjectURL) return;
+  if (!DB_MANIFEST_GOC) DB_MANIFEST_GOC = the.href;
+  var goc = DB_MANIFEST_GOC;
+  if (!DB) { the.href = goc; return; }
+  var ma = dbMaDep(DB.ma);
+  fetch(goc, { cache: "no-cache" }).then(function (tl) { return tl.json(); }).then(function (m) {
+    if (!DB || dbMaDep(DB.ma) !== ma) return;
+    var tuyetDoi = function (s) { return new URL(s || "./", goc).href; };
+    var batDau = new URL(m.start_url || "./", goc);
+    m.id = tuyetDoi(m.id || m.start_url);
+    m.scope = tuyetDoi(m.scope);
+    batDau.searchParams.set("dong-bo", ma);
+    m.start_url = batDau.href;
+    (m.icons || []).forEach(function (bt) { bt.src = tuyetDoi(bt.src); });
+    the.href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: "application/manifest+json" }));
+  }).catch(function () {});
 }
 
 function dbBatMoi() {
@@ -255,6 +292,7 @@ function dbBatMoi() {
     DB = { ma: ma, phien: kq.noiDung.phien, ban: false, luc: kq.noiDung.capNhat };
     DB_DA_HOI_LAN_DAU = true;
     dbLuu();
+    dbGanMaVaoDiaChi();
     baoTin("Đã bật đồng bộ. Mở link đồng bộ trên điện thoại để học tiếp ở đó.");
     if (typeof hienTrang === "function") hienTrang();
   }, function () {
@@ -294,6 +332,7 @@ function dbTat() {
   clearTimeout(DB_HEN_GUI);
   DB = null;
   dbLuu();
+  dbGanMaVaoDiaChi();
   baoTin("Đã tắt đồng bộ trên máy này.");
   if (typeof hienTrang === "function") hienTrang();
 }
@@ -364,13 +403,24 @@ function veDongBo() {
     '<p class="ghi-chu nho">Giữ kín mã và link: ai có chúng đều xem và sửa được tiến độ này.</p></section>';
 }
 
-// Mở trang bằng link "#/dong-bo/<mã>": ghi nhớ mã, chuyển sang trang Tiến độ (chạy trước khi vẽ trang).
+// Mở trang bằng link đồng bộ "?dong-bo=<mã>" (hoặc kiểu cũ "#/dong-bo/<mã>"), chạy trước khi vẽ trang.
+// Mã trùng mã máy này đang dùng (vd mở từ icon màn hình chính) thì thôi; mã mới thì nối vào và chuyển sang trang Tiến độ.
 var DB_MA_TU_LINK = null;
 (function () {
-  var m = /^#\/dong-bo\/([A-Za-z0-9-]+)/.exec(location.hash);
-  if (!m) return;
-  DB_MA_TU_LINK = m[1];
-  try { history.replaceState(null, "", location.pathname + location.search + "#/tien-do"); } catch (e) { location.hash = "#/tien-do"; }
+  try {
+    var u = new URL(location.href);
+    var m = /^#\/dong-bo\/([A-Za-z0-9-]+)/.exec(location.hash);
+    var ma = m ? m[1] : u.searchParams.get("dong-bo");
+    if (!ma) return;
+    var gon = ma.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (DB && DB.ma === gon) {
+      if (m) history.replaceState(null, "", u.pathname + u.search + "#/tien-do");
+      return;
+    }
+    DB_MA_TU_LINK = gon;
+    u.searchParams.delete("dong-bo");   // nối xong trang tải lại và tự gắn mã vào lại
+    history.replaceState(null, "", u.pathname + u.search + "#/tien-do");
+  } catch (e) {}
 })();
 
 function khoiDongDongBo() {
@@ -400,6 +450,7 @@ function khoiDongDongBo() {
   window.addEventListener("pagehide", function () { if (DB && DB.ban) dbGui(true); });
   window.addEventListener("online", function () { if (DB && DB.ban) dbGui(); else dbKeo(); });
 
+  dbGanMaVaoDiaChi();
   if (DB_MA_TU_LINK) dbNoiVaoMa(DB_MA_TU_LINK);
   else dbKeo();
 }
